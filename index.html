@@ -803,14 +803,22 @@
         /**
          * 2. Web Audio API 오르골 신디사이저
          */
+        const BGM_AUDIO_URL = "./sound.mp3";
+
         class ChristmasAudioEngine {
             constructor() {
                 this.ctx = null;
                 this.masterGain = null;
                 this.compressor = null;
                 this.isPlayingBgm = false;
+                this.usingFallbackSynth = false;
                 this.bgmTimer = null;
                 this.noteIndex = 0;
+
+                this.bgmAudio = new Audio(BGM_AUDIO_URL);
+                this.bgmAudio.loop = true;
+                this.bgmAudio.preload = "auto";
+                this.bgmAudio.volume = 0.8;
 
                 this.melody = [
                     { f: 261.63, b: 130.81, d: 0.38 }, { f: 349.23, b: 174.61, d: 0.38 },
@@ -964,32 +972,53 @@
                 });
             }
 
-            toggleBgm() {
+            async toggleBgm() {
                 if (this.isPlayingBgm) {
                     this.stopBgm();
                     return false;
                 }
-                this.startBgm();
-                return true;
+                return await this.startBgm();
             }
 
-            startBgm() {
-                this.ensureContext();
+            async startBgm() {
+                this.stopSynthBgm();
+                this.usingFallbackSynth = false;
                 this.isPlayingBgm = true;
+
+                try {
+                    await this.bgmAudio.play();
+                    return true;
+                } catch (err) {
+                    console.warn("sound.mp3 재생 실패, 오르골 fallback으로 전환:", err);
+                    this.usingFallbackSynth = true;
+                    this.startSynthBgm();
+                    showToast("sound.mp3를 찾지 못해 기본 오르골로 재생합니다.", "🎵");
+                    return true;
+                }
+            }
+
+            startSynthBgm() {
+                this.ensureContext();
                 this.noteIndex = 0;
                 this.scheduleNextBgmNote();
             }
 
-            stopBgm() {
-                this.isPlayingBgm = false;
+            stopSynthBgm() {
                 if (this.bgmTimer) {
                     clearTimeout(this.bgmTimer);
                     this.bgmTimer = null;
                 }
             }
 
+            stopBgm() {
+                this.isPlayingBgm = false;
+                this.usingFallbackSynth = false;
+                this.stopSynthBgm();
+                this.bgmAudio.pause();
+            }
+
             scheduleNextBgmNote() {
-                if (!this.isPlayingBgm) return;
+                if (!this.isPlayingBgm || !this.usingFallbackSynth) return;
                 const note = this.melody[this.noteIndex];
                 this.playMusicBoxNote(note.f, note.d * 1.35, 0.23);
                 if (note.b) {
@@ -1292,8 +1321,8 @@
             if (e.target === e.currentTarget) e.currentTarget.classList.add("modal-hidden");
         });
 
-        document.getElementById("bgm-toggle").addEventListener("click", () => {
-            const playing = audioEngine.toggleBgm();
+        document.getElementById("bgm-toggle").addEventListener("click", async () => {
+            const playing = await audioEngine.toggleBgm();
             document.getElementById("bgm-icon").textContent = playing ? "🎵" : "🔇";
             document.getElementById("bgm-text").textContent = playing ? "캐럴 오르골 끄기" : "캐럴 오르골 켜기";
         });
