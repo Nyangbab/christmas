@@ -10,25 +10,6 @@
     <link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Mountains+of+Christmas:wght@700&family=Noto+Sans+KR:wght@300;400;500;700&display=swap" rel="stylesheet">
 
     <style>
-        .wish-tree-stage {
-            background: radial-gradient(circle at 50% 25%, rgba(251, 191, 36, 0.14), rgba(6, 24, 22, 0.85) 70%);
-        }
-        .tree-layer {
-            clip-path: polygon(50% 0%, 12% 100%, 88% 100%);
-        }
-        .ornament-ball {
-            transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1), filter 0.25s ease;
-        }
-        .ornament-ball:hover {
-            transform: translate(-50%, -50%) scale(1.18) rotate(6deg);
-            filter: drop-shadow(0 0 12px rgba(253, 230, 138, 0.9));
-        }
-        .ornament-crimson { background: radial-gradient(circle at 30% 30%, #fda4af, #e11d48 55%, #881337); }
-        .ornament-gold    { background: radial-gradient(circle at 30% 30%, #fef9c3, #f59e0b 55%, #78350f); }
-        .ornament-emerald { background: radial-gradient(circle at 30% 30%, #a7f3d0, #10b981 55%, #064e3b); }
-        .ornament-sky     { background: radial-gradient(circle at 30% 30%, #bae6fd, #0ea5e9 55%, #0c4a6e); }
-        .ornament-plum    { background: radial-gradient(circle at 30% 30%, #f5d0fe, #c026d3 55%, #581c87); }
-        
         :root {
             --bg-night: #071318;
             --bg-pine: #0d2622;
@@ -141,6 +122,18 @@
         @keyframes twinkle {
             0% { opacity: 0.45; transform: scale(0.92); }
             100% { opacity: 1; transform: scale(1.08); }
+        }
+
+        .tab-btn-active {
+            background: linear-gradient(135deg, rgba(251, 191, 36, 0.35), rgba(217, 119, 6, 0.35));
+            border-color: rgba(253, 230, 138, 0.75);
+            color: #fef3c7;
+            box-shadow: 0 0 18px rgba(251, 191, 36, 0.25);
+        }
+        .tab-btn-inactive {
+            background: rgba(255, 255, 255, 0.06);
+            border-color: rgba(255, 255, 255, 0.14);
+            color: #cbd5e1;
         }
 
         .door-container {
@@ -290,6 +283,25 @@
             box-shadow: 0 0 25px rgba(251, 191, 36, 0.45);
         }
 
+        .wish-tree-stage {
+            background: radial-gradient(circle at 50% 25%, rgba(251, 191, 36, 0.14), rgba(6, 24, 22, 0.85) 70%);
+        }
+        .tree-layer {
+            clip-path: polygon(50% 0%, 10% 100%, 90% 100%);
+        }
+        .ornament-ball {
+            transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1), filter 0.25s ease;
+        }
+        .ornament-ball:hover {
+            transform: translate(-50%, -50%) scale(1.18) rotate(6deg);
+            filter: drop-shadow(0 0 12px rgba(253, 230, 138, 0.9));
+        }
+        .ornament-crimson { background: radial-gradient(circle at 30% 30%, #fda4af, #e11d48 55%, #881337); }
+        .ornament-gold    { background: radial-gradient(circle at 30% 30%, #fef9c3, #f59e0b 55%, #78350f); }
+        .ornament-emerald { background: radial-gradient(circle at 30% 30%, #a7f3d0, #10b981 55%, #064e3b); }
+        .ornament-sky     { background: radial-gradient(circle at 30% 30%, #bae6fd, #0ea5e9 55%, #0c4a6e); }
+        .ornament-plum    { background: radial-gradient(circle at 30% 30%, #f5d0fe, #c026d3 55%, #581c87); }
+
         .modal-backdrop {
             backdrop-filter: blur(8px);
             background-color: rgba(3, 10, 14, 0.75);
@@ -325,7 +337,7 @@
 
     <div class="relative z-10 max-w-5xl mx-auto px-4 sm:px-6 pt-4 pb-16">
 
-        <header class="text-center mb-8 sm:mb-10">
+        <header class="text-center mb-6 sm:mb-8">
             <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/10 border border-amber-300/30 text-amber-200 text-xs sm:text-sm font-medium mb-3 shadow-lg backdrop-blur-md">
                 <span>🎄</span>
                 <span id="dday-badge">크리스마스까지 D-Day 계산 중...</span>
@@ -394,12 +406,28 @@
             </div>
         </header>
 
-        <main>
+        <!-- 화면 전환 탭 -->
+        <div class="mt-4 flex items-center justify-center gap-3">
+            <button id="tab-calendar-btn" type="button"
+                class="tab-btn-active inline-flex items-center gap-2 px-5 py-2.5 rounded-2xl border text-sm sm:text-base font-bold transition active:scale-95">
+                <span>📅</span>
+                <span>어드벤트 캘린더</span>
+            </button>
+            <button id="tab-wish-tree-btn" type="button"
+                class="tab-btn-inactive inline-flex items-center gap-2 px-5 py-2.5 rounded-2xl border text-sm sm:text-base font-bold transition active:scale-95">
+                <span>🎄</span>
+                <span>내년의 소원 트리</span>
+                <span id="tab-wish-count" class="px-2 py-0.5 rounded-full bg-amber-400/90 text-slate-950 text-xs font-bold">0</span>
+            </button>
+        </div>
+
+        <!-- 뷰 1: 어드벤트 캘린더 -->
+        <main id="view-calendar" class="mt-6">
             <div id="calendar-grid" class="grid grid-cols-3 sm:grid-cols-5 gap-3 sm:gap-5"></div>
         </main>
 
-        <!-- 내년 소원 크리스마스 트리 섹션 -->
-        <section id="wish-tree-section" class="mt-14 rounded-3xl border border-amber-300/30 bg-white/5 backdrop-blur-md p-5 sm:p-8 shadow-2xl">
+        <!-- 뷰 2: 내년의 소원 트리 -->
+        <section id="view-wish-tree" class="hidden mt-6 rounded-3xl border border-amber-300/30 bg-white/5 backdrop-blur-md p-5 sm:p-8 shadow-2xl">
             <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-5 border-b border-white/10">
                 <div>
                     <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/20 border border-emerald-400/30 text-emerald-200 text-xs font-semibold mb-2">
@@ -410,7 +438,7 @@
                         내년의 소원 트리
                     </h2>
                     <p class="text-xs sm:text-sm text-slate-300 mt-1">
-                        소원을 적으면 트리에 이름표가 달린 오너먼트가 걸립니다. 다른 사람의 소원은 <strong>12월 25일</strong>에 한꺼번에 공개돼요.
+                        소원을 적으면 트리에 이름표가 달린 오너먼트가 걸립니다. 다른 사람의 소원은 <strong>12월 25일</strong>에 공개돼요.
                     </p>
                 </div>
 
@@ -436,92 +464,22 @@
             </div>
 
             <!-- 트리 무대 -->
-            <div class="mt-6 wish-tree-stage relative rounded-3xl border border-white/10 py-8 px-4 flex flex-col items-center overflow-hidden">
-                <div class="text-4xl sm:text-5xl mb-1 drop-shadow-[0_0_18px_rgba(253,224,71,0.9)]">⭐</div>
+            <div class="mt-6 wish-tree-stage relative rounded-3xl border border-white/10 py-10 px-4 flex flex-col items-center overflow-hidden">
+                <div class="text-5xl sm:text-6xl mb-1 drop-shadow-[0_0_22px_rgba(253,224,71,0.95)]">⭐</div>
 
-                <div id="wish-tree-canvas" class="relative w-full max-w-md h-[390px] sm:h-[440px] flex items-center justify-center">
-                    <!-- 겹겹이 쌓인 트리 실루엣 -->
-                    <div class="absolute top-4 w-[62%] h-[36%] tree-layer bg-gradient-to-b from-emerald-500/80 to-emerald-900/90 shadow-lg"></div>
-                    <div class="absolute top-[24%] w-[80%] h-[40%] tree-layer bg-gradient-to-b from-emerald-600/85 to-emerald-950/95 shadow-xl"></div>
-                    <div class="absolute top-[48%] w-[98%] h-[44%] tree-layer bg-gradient-to-b from-emerald-700/85 to-[#042f2e] shadow-2xl"></div>
-                    <!-- 트리 기둥 -->
-                    <div class="absolute bottom-0 w-14 h-10 rounded-b-lg bg-gradient-to-b from-amber-900 to-stone-950 border-t border-amber-700/40"></div>
-                    <!-- 오너먼트 마운트 영역 -->
+                <div id="wish-tree-canvas" class="relative w-full max-w-2xl h-[540px] sm:h-[620px] flex items-center justify-center">
+                    <div class="absolute top-3 w-[60%] h-[36%] tree-layer bg-gradient-to-b from-emerald-500/85 to-emerald-900/90 shadow-lg"></div>
+                    <div class="absolute top-[24%] w-[78%] h-[40%] tree-layer bg-gradient-to-b from-emerald-600/85 to-emerald-950/95 shadow-xl"></div>
+                    <div class="absolute top-[47%] w-[98%] h-[45%] tree-layer bg-gradient-to-b from-emerald-700/85 to-[#042f2e] shadow-2xl"></div>
+                    <div class="absolute bottom-0 w-20 h-14 rounded-b-lg bg-gradient-to-b from-amber-900 to-stone-950 border-t border-amber-700/40"></div>
                     <div id="wish-ornaments-layer" class="relative z-10 w-full h-full"></div>
                 </div>
 
-                <div class="mt-4 text-xs text-slate-300">
+                <div class="mt-5 text-sm text-slate-300">
                     걸린 오너먼트: <strong id="wish-count-label" class="text-amber-300">0개</strong>
                 </div>
             </div>
         </section>
-
-        <!-- 소원 작성 모달 -->
-        <div id="wish-modal" class="fixed inset-0 z-50 flex items-center justify-center p-4 modal-backdrop modal-hidden" role="dialog" aria-modal="true">
-            <div class="modal-panel w-full max-w-md rounded-3xl bg-[#0d2328] border border-amber-300/40 p-6 text-left shadow-2xl space-y-4">
-                <div class="flex items-center justify-between">
-                    <h3 class="text-lg font-bold text-amber-200">🔮 내년 소원 오너먼트 걸기</h3>
-                    <button id="wish-modal-close" type="button" class="w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 text-slate-200">✕</button>
-                </div>
-
-                <p class="text-xs text-rose-200 bg-rose-500/15 border border-rose-400/30 rounded-xl p-3 leading-relaxed">
-                    ⚠️ 12월 25일 공개 시 모두가 읽을 수 있습니다. 개인정보·비밀번호·남을 비방하는 글은 피해주세요.
-                </p>
-
-                <div>
-                    <label class="block text-xs text-slate-300 mb-1">오너먼트에 적힐 이름</label>
-                    <input id="wish-nickname-input" type="text" maxlength="20" placeholder="미입력 시 등록된 내 이름 사용"
-                        class="w-full px-3.5 py-2 rounded-xl bg-slate-950/70 border border-white/20 text-sm text-white">
-                </div>
-
-                <div>
-                    <label class="block text-xs text-slate-300 mb-1">내년에 이루고 싶은 소원 (최대 140자)</label>
-                    <textarea id="wish-text-input" rows="3" maxlength="140" placeholder="예: 건강하게 운동 루틴 지키기, 새로운 프로젝트 완성하기"
-                        class="w-full px-3.5 py-2 rounded-xl bg-slate-950/70 border border-white/20 text-sm text-white"></textarea>
-                </div>
-
-                <div class="grid grid-cols-2 gap-3">
-                    <div>
-                        <label class="block text-xs text-slate-300 mb-1">색상</label>
-                        <select id="wish-color-select" class="w-full px-3 py-2 rounded-xl bg-slate-900 border border-white/20 text-sm text-white">
-                            <option value="crimson">루비 레드</option>
-                            <option value="gold">골드 스타</option>
-                            <option value="emerald">에메랄드</option>
-                            <option value="sky">스카이 블루</option>
-                            <option value="plum">윈터 퍼플</option>
-                        </select>
-                    </div>
-                    <div>
-                        <label class="block text-xs text-slate-300 mb-1">장식 아이콘</label>
-                        <select id="wish-icon-select" class="w-full px-3 py-2 rounded-xl bg-slate-900 border border-white/20 text-sm text-white">
-                            <option value="🔮">🔮 볼</option>
-                            <option value="⭐">⭐ 별</option>
-                            <option value="🎀">🎀 리본</option>
-                            <option value="🔔">🔔 종</option>
-                            <option value="❄️">❄️ 눈꽃</option>
-                            <option value="🕯️">🕯️ 캔들</option>
-                        </select>
-                    </div>
-                </div>
-
-                <button id="submit-wish-btn" type="button"
-                    class="w-full py-2.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-bold text-sm transition">
-                    트리에 오너먼트 달기
-                </button>
-            </div>
-        </div>
-
-        <!-- 오너먼트 상세 모달 -->
-        <div id="wish-detail-modal" class="fixed inset-0 z-50 flex items-center justify-center p-4 modal-backdrop modal-hidden" role="dialog" aria-modal="true">
-            <div class="modal-panel w-full max-w-sm rounded-3xl bg-[#0d2328] border border-amber-300/40 p-6 text-center shadow-2xl space-y-3">
-                <div id="wish-detail-icon" class="text-5xl">🔮</div>
-                <p id="wish-detail-owner" class="text-sm font-bold text-amber-300"></p>
-                <p id="wish-detail-text" class="font-serif-kr text-base text-amber-50 leading-relaxed break-keep"></p>
-                <button id="wish-detail-close" type="button" class="mt-2 px-5 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-sm text-slate-200">
-                    닫기
-                </button>
-            </div>
-        </div>
 
         <footer class="mt-12 text-center text-xs sm:text-sm text-slate-400/80 space-y-1.5">
             <p>✨ 카드를 클릭하면 문이 활짝 열리며 그날의 크리스마스 명언과 오늘의 작은 행운 메시지가 나타납니다.</p>
@@ -532,7 +490,7 @@
         </footer>
     </div>
 
-    <!-- 명언 팝업 모달 (목록에서 수신자 선택 후 전송 포함) -->
+    <!-- 명언 팝업 모달 -->
     <div id="quote-modal" class="fixed inset-0 z-50 flex items-center justify-center p-4 modal-backdrop modal-hidden" role="dialog" aria-modal="true" aria-labelledby="modal-date-title">
         <div class="modal-panel relative w-full max-w-lg max-h-[90vh] overflow-y-auto rounded-3xl bg-gradient-to-b from-[#132e2b] via-[#0d2126] to-[#08151a] border-2 border-amber-300/40 p-6 sm:p-8 shadow-[0_25px_60px_rgba(0,0,0,0.85)] text-center">
 
@@ -570,7 +528,6 @@
                 </div>
             </div>
 
-            <!-- 다른 사람에게 명언 보내기 (등록된 이름 목록에서 선택) -->
             <div class="mt-5 p-4 rounded-2xl bg-slate-950/50 border border-amber-300/20 text-left space-y-2.5">
                 <div class="flex items-center justify-between">
                     <label for="recipient-select" class="text-xs font-semibold text-amber-200">
@@ -606,6 +563,73 @@
                     닫기
                 </button>
             </div>
+        </div>
+    </div>
+
+    <!-- 소원 작성 모달 -->
+    <div id="wish-modal" class="fixed inset-0 z-50 flex items-center justify-center p-4 modal-backdrop modal-hidden" role="dialog" aria-modal="true">
+        <div class="modal-panel w-full max-w-md rounded-3xl bg-[#0d2328] border border-amber-300/40 p-6 text-left shadow-2xl space-y-4">
+            <div class="flex items-center justify-between">
+                <h3 class="text-lg font-bold text-amber-200">🔮 내년 소원 오너먼트 걸기</h3>
+                <button id="wish-modal-close" type="button" class="w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 text-slate-200">✕</button>
+            </div>
+
+            <p class="text-xs text-rose-200 bg-rose-500/15 border border-rose-400/30 rounded-xl p-3 leading-relaxed">
+                ⚠️ 12월 25일 공개 시 모두가 읽을 수 있습니다. 개인정보·비밀번호·남을 비방하는 글은 피해주세요.
+            </p>
+
+            <div>
+                <label class="block text-xs text-slate-300 mb-1">오너먼트에 적힐 이름</label>
+                <input id="wish-nickname-input" type="text" maxlength="20" placeholder="미입력 시 등록된 내 이름 사용"
+                    class="w-full px-3.5 py-2 rounded-xl bg-slate-950/70 border border-white/20 text-sm text-white">
+            </div>
+
+            <div>
+                <label class="block text-xs text-slate-300 mb-1">내년에 이루고 싶은 소원 (최대 140자)</label>
+                <textarea id="wish-text-input" rows="3" maxlength="140" placeholder="예: 건강하게 운동 루틴 지키기, 새로운 프로젝트 완성하기"
+                    class="w-full px-3.5 py-2 rounded-xl bg-slate-950/70 border border-white/20 text-sm text-white"></textarea>
+            </div>
+
+            <div class="grid grid-cols-2 gap-3">
+                <div>
+                    <label class="block text-xs text-slate-300 mb-1">색상</label>
+                    <select id="wish-color-select" class="w-full px-3 py-2 rounded-xl bg-slate-900 border border-white/20 text-sm text-white">
+                        <option value="crimson">루비 레드</option>
+                        <option value="gold">골드 스타</option>
+                        <option value="emerald">에메랄드</option>
+                        <option value="sky">스카이 블루</option>
+                        <option value="plum">윈터 퍼플</option>
+                    </select>
+                </div>
+                <div>
+                    <label class="block text-xs text-slate-300 mb-1">장식 아이콘</label>
+                    <select id="wish-icon-select" class="w-full px-3 py-2 rounded-xl bg-slate-900 border border-white/20 text-sm text-white">
+                        <option value="🔮">🔮 볼</option>
+                        <option value="⭐">⭐ 별</option>
+                        <option value="🎀">🎀 리본</option>
+                        <option value="🔔">🔔 종</option>
+                        <option value="❄️">❄️ 눈꽃</option>
+                        <option value="🕯️">🕯️ 캔들</option>
+                    </select>
+                </div>
+            </div>
+
+            <button id="submit-wish-btn" type="button"
+                class="w-full py-2.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-bold text-sm transition">
+                트리에 오너먼트 달기
+            </button>
+        </div>
+    </div>
+
+    <!-- 오너먼트 상세 모달 -->
+    <div id="wish-detail-modal" class="fixed inset-0 z-50 flex items-center justify-center p-4 modal-backdrop modal-hidden" role="dialog" aria-modal="true">
+        <div class="modal-panel w-full max-w-sm rounded-3xl bg-[#0d2328] border border-amber-300/40 p-6 text-center shadow-2xl space-y-3">
+            <div id="wish-detail-icon" class="text-5xl">🔮</div>
+            <p id="wish-detail-owner" class="text-sm font-bold text-amber-300"></p>
+            <p id="wish-detail-text" class="font-serif-kr text-base text-amber-50 leading-relaxed break-keep"></p>
+            <button id="wish-detail-close" type="button" class="mt-2 px-5 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-sm text-slate-200">
+                닫기
+            </button>
         </div>
     </div>
 
@@ -656,6 +680,7 @@
         const SUPABASE_URL = "https://nzeeqpvkkimnuarvryky.supabase.co";
         const SUPABASE_ANON_KEY = "sb_publishable_O6q4g0KCSbzlQvF1wXfaTA_LkuH9Iob";
         const MY_NICKNAME_STORAGE_KEY = "christmas_advent_my_nickname_v1";
+        const BGM_AUDIO_URL = "./sound.mp3";
 
         let registeredUsers = [];
 
@@ -945,10 +970,8 @@
         ];
 
         /**
-         * 2. Web Audio API 오르골 신디사이저
+         * 2. Web Audio API 오르골 + sound.mp3 배경음 엔진
          */
-        const BGM_AUDIO_URL = "./sound.mp3";
-
         class ChristmasAudioEngine {
             constructor() {
                 this.ctx = null;
@@ -1113,6 +1136,20 @@
                     gain.connect(this.compressor);
                     osc.start(now + offset);
                     osc.stop(now + offset + 0.1);
+                });
+            }
+
+            playWishHangSound() {
+                this.ensureContext();
+                [523.25, 659.25, 783.99, 1046.5, 1318.5].forEach((freq, i) => {
+                    setTimeout(() => this.playMusicBoxNote(freq, 0.55, 0.22), i * 65);
+                });
+            }
+
+            playOrnamentSparkle() {
+                this.ensureContext();
+                [880, 1174.66, 1567.98].forEach((freq, i) => {
+                    setTimeout(() => this.playMusicBoxNote(freq, 0.35, 0.18), i * 50);
                 });
             }
 
@@ -1444,8 +1481,208 @@
         }
 
         /**
-         * 7. 컨트롤 버튼 및 Supabase 이벤트 바인딩
+         * 7. 내년의 소원 트리 로직 + 탭 전환 + 연타 방지
          */
+        let isSubmittingWish = false;
+        let wishPreviewOpen = false;
+        let wishItems = [];
+        let wishPublicDay = false;
+
+        const ORNAMENT_SLOTS = [
+            [50, 14], [43, 22], [57, 22], [36, 31], [50, 30], [64, 31],
+            [29, 41], [43, 40], [57, 40], [71, 41], [23, 52], [36, 51],
+            [50, 52], [64, 51], [77, 52], [17, 63], [30, 62], [43, 64],
+            [57, 64], [70, 62], [83, 63], [22, 74], [36, 75], [50, 74],
+            [64, 75], [78, 74], [30, 84], [45, 85], [58, 85], [72, 84]
+        ];
+
+        function switchMainTab(target) {
+            const isCalendar = target === "calendar";
+            document.getElementById("view-calendar").classList.toggle("hidden", !isCalendar);
+            document.getElementById("view-wish-tree").classList.toggle("hidden", isCalendar);
+
+            const calBtn = document.getElementById("tab-calendar-btn");
+            const treeBtn = document.getElementById("tab-wish-tree-btn");
+            calBtn.classList.toggle("tab-btn-active", isCalendar);
+            calBtn.classList.toggle("tab-btn-inactive", !isCalendar);
+            treeBtn.classList.toggle("tab-btn-active", !isCalendar);
+            treeBtn.classList.toggle("tab-btn-inactive", isCalendar);
+
+            if (!isCalendar) {
+                audioEngine.playOrnamentSparkle();
+                loadWishTree();
+            }
+        }
+
+        function isDec25KST() {
+            const kst = new Date(new Date().toLocaleString("en-US", { timeZone: "Asia/Seoul" }));
+            return kst.getMonth() + 1 === 12 && kst.getDate() >= 25;
+        }
+
+        async function loadWishTree() {
+            const lockBadge = document.getElementById("wish-lock-badge");
+            wishPublicDay = isDec25KST();
+
+            if (!isSupabaseConfigured()) {
+                lockBadge.textContent = "Supabase 설정 필요";
+                return;
+            }
+
+            try {
+                const res = await sbFetch("/rpc/get_wish_tree_ornaments", {
+                    method: "POST",
+                    body: JSON.stringify({
+                        p_nickname: getMyNickname(),
+                        p_allow_preview: wishPreviewOpen
+                    })
+                });
+                wishPublicDay = Boolean(res?.is_public_day);
+                wishItems = Array.isArray(res?.items) ? res.items : [];
+
+                if (wishPublicDay) {
+                    lockBadge.textContent = "🎉 12월 25일 공개 중! 모두의 소원 열림";
+                } else if (wishPreviewOpen) {
+                    lockBadge.textContent = "👁️ 미리보기 모드 (실제 공개: 12월 25일)";
+                } else {
+                    lockBadge.textContent = "🔒 12월 25일 공개 예정 (내 소원만 표시)";
+                }
+                renderWishTree();
+            } catch (err) {
+                console.error("소원 트리 조회 실패:", err);
+                showToast("소원 트리를 불러오지 못했습니다.", "⚠️");
+            }
+        }
+
+        function renderWishTree() {
+            const layer = document.getElementById("wish-ornaments-layer");
+            const countLabel = document.getElementById("wish-count-label");
+            const tabCount = document.getElementById("tab-wish-count");
+            countLabel.textContent = `${wishItems.length}개`;
+            tabCount.textContent = String(wishItems.length);
+            layer.innerHTML = "";
+
+            const myName = getMyNickname();
+
+            wishItems.forEach((item, idx) => {
+                const [leftPct, topPct] = ORNAMENT_SLOTS[idx % ORNAMENT_SLOTS.length];
+                const jitterX = ((idx * 17) % 5) - 2;
+                const jitterY = ((idx * 13) % 5) - 2;
+
+                const btn = document.createElement("button");
+                btn.type = "button";
+                btn.className = "ornament-ball absolute -translate-x-1/2 -translate-y-1/2 flex flex-col items-center group cursor-pointer";
+                btn.style.left = `${leftPct + jitterX}%`;
+                btn.style.top = `${topPct + jitterY}%`;
+
+                const canReadWish = wishPublicDay || wishPreviewOpen || (myName && item.nickname === myName);
+                const ballClass = ["crimson", "gold", "emerald", "sky", "plum"].includes(item.color)
+                    ? `ornament-${item.color}`
+                    : "ornament-crimson";
+
+                btn.innerHTML = `
+                    <span class="w-11 h-11 sm:w-12 sm:h-12 rounded-full ${ballClass} border-2 border-amber-200/80 shadow-xl flex items-center justify-center text-lg sm:text-xl">
+                        ${item.icon || "🔮"}
+                    </span>
+                    <span class="mt-1 px-2 py-0.5 rounded-md bg-slate-950/85 border border-amber-200/35 text-[11px] font-bold text-amber-100 whitespace-nowrap max-w-[92px] truncate shadow">
+                        ${item.nickname}
+                    </span>
+                `;
+
+                btn.addEventListener("click", (e) => {
+                    const rect = btn.getBoundingClientRect();
+                    spawnCardSparkles(rect.left + rect.width / 2, rect.top + rect.height / 2, 18);
+
+                    if (!canReadWish) {
+                        audioEngine.playLockedKnock();
+                        showToast(`${item.nickname}님의 소원은 12월 25일에 공개됩니다!`, "🔒");
+                        return;
+                    }
+                    audioEngine.playOrnamentSparkle();
+                    document.getElementById("wish-detail-icon").textContent = item.icon || "🔮";
+                    document.getElementById("wish-detail-owner").textContent = `${item.nickname}님의 소원`;
+                    document.getElementById("wish-detail-text").textContent = `"${item.wish}"`;
+                    document.getElementById("wish-detail-modal").classList.remove("modal-hidden");
+                    e.stopPropagation();
+                });
+
+                layer.appendChild(btn);
+            });
+        }
+
+        /**
+         * 8. 컨트롤 버튼 및 이벤트 바인딩
+         */
+        document.getElementById("tab-calendar-btn").addEventListener("click", () => switchMainTab("calendar"));
+        document.getElementById("tab-wish-tree-btn").addEventListener("click", () => switchMainTab("wish-tree"));
+
+        document.getElementById("open-wish-modal-btn").addEventListener("click", () => {
+            document.getElementById("wish-nickname-input").value = getMyNickname();
+            document.getElementById("wish-modal").classList.remove("modal-hidden");
+        });
+        document.getElementById("wish-modal-close").addEventListener("click", () => {
+            document.getElementById("wish-modal").classList.add("modal-hidden");
+        });
+        document.getElementById("wish-modal").addEventListener("click", (e) => {
+            if (e.target === e.currentTarget) e.currentTarget.classList.add("modal-hidden");
+        });
+        document.getElementById("wish-detail-close").addEventListener("click", () => {
+            document.getElementById("wish-detail-modal").classList.add("modal-hidden");
+        });
+        document.getElementById("wish-detail-modal").addEventListener("click", (e) => {
+            if (e.target === e.currentTarget) e.currentTarget.classList.add("modal-hidden");
+        });
+        document.getElementById("wish-preview-toggle-btn").addEventListener("click", async () => {
+            wishPreviewOpen = !wishPreviewOpen;
+            document.getElementById("wish-preview-toggle-btn").textContent =
+                `👁️ 25일 공개 미리보기: ${wishPreviewOpen ? "ON" : "OFF"}`;
+            audioEngine.playOrnamentSparkle();
+            await loadWishTree();
+        });
+
+        document.getElementById("submit-wish-btn").addEventListener("click", async () => {
+            if (isSubmittingWish) return;
+
+            const submitBtn = document.getElementById("submit-wish-btn");
+            const nick = (document.getElementById("wish-nickname-input").value || getMyNickname()).trim();
+            const wish = document.getElementById("wish-text-input").value.trim();
+            const color = document.getElementById("wish-color-select").value;
+            const icon = document.getElementById("wish-icon-select").value;
+
+            if (!nick) return showToast("오너먼트에 적힐 이름을 입력해 주세요.", "⚠️");
+            if (wish.length < 2) return showToast("소원을 2자 이상 입력해 주세요.", "⚠️");
+
+            isSubmittingWish = true;
+            submitBtn.disabled = true;
+            submitBtn.classList.add("opacity-60", "cursor-not-allowed");
+            const prevText = submitBtn.textContent;
+            submitBtn.textContent = "오너먼트 다는 중...";
+
+            try {
+                const res = await sbFetch("/rpc/insert_wish_ornament", {
+                    method: "POST",
+                    body: JSON.stringify({ p_nickname: nick, p_wish: wish, p_color: color, p_icon: icon })
+                });
+                if (!res?.ok) {
+                    showToast("소원 등록에 실패했습니다.", "⚠️");
+                    return;
+                }
+                document.getElementById("wish-text-input").value = "";
+                document.getElementById("wish-modal").classList.add("modal-hidden");
+                audioEngine.playWishHangSound();
+                launchCelebrationConfetti();
+                showToast(`${nick}님의 소원 오너먼트가 트리에 걸렸어요!`, "🎄");
+                await loadWishTree();
+            } catch (err) {
+                console.error("소원 등록 오류:", err);
+                showToast("소원 저장 중 오류가 발생했습니다.", "⚠️");
+            } finally {
+                isSubmittingWish = false;
+                submitBtn.disabled = false;
+                submitBtn.classList.remove("opacity-60", "cursor-not-allowed");
+                submitBtn.textContent = prevText;
+            }
+        });
+
         document.getElementById("register-name-btn").addEventListener("click", () => {
             registerNickname(document.getElementById("nickname-input").value);
         });
@@ -1504,11 +1741,13 @@
                 closeQuoteModal();
                 confirmModal.classList.add("modal-hidden");
                 document.getElementById("inbox-modal").classList.add("modal-hidden");
+                document.getElementById("wish-modal").classList.add("modal-hidden");
+                document.getElementById("wish-detail-modal").classList.add("modal-hidden");
             }
         });
 
         /**
-         * 8. 배경 눈 내리는 효과 & 별빛/폭죽 캔버스
+         * 9. 배경 눈 내리는 효과 & 별빛/폭죽 캔버스
          */
         const snowCanvas = document.getElementById("snow-canvas");
         const snowCtx = snowCanvas.getContext("2d");
@@ -1656,174 +1895,8 @@
             initSnowflakes();
             animateSnow();
             loadRegisteredUsers();
+            loadWishTree();
         };
-
-        // 효과음 추가
-        audioEngine.playWishHangSound = function () {
-            this.ensureContext();
-            [523.25, 659.25, 783.99, 1046.5, 1318.5].forEach((freq, i) => {
-                setTimeout(() => this.playMusicBoxNote(freq, 0.55, 0.22), i * 65);
-            });
-        };
-        audioEngine.playOrnamentSparkle = function () {
-            this.ensureContext();
-            [880, 1174.66, 1567.98].forEach((freq, i) => {
-                setTimeout(() => this.playMusicBoxNote(freq, 0.35, 0.18), i * 50);
-            });
-        };
-
-        let wishPreviewOpen = false;
-        let wishItems = [];
-        let wishPublicDay = false;
-
-        // 트리 영역 안의 대략적인 좌표 배치 (중복 완화용 그리드)
-        const ORNAMENT_SLOTS = [
-            [50, 16], [42, 25], [58, 25], [35, 35], [50, 34], [65, 35],
-            [28, 46], [43, 45], [57, 45], [72, 46], [22, 58], [36, 57],
-            [50, 58], [64, 57], [78, 58], [18, 70], [32, 69], [46, 71],
-            [60, 69], [74, 70], [84, 71], [26, 81], [42, 82], [58, 82], [74, 81]
-        ];
-
-        function isDec25KST() {
-            const kst = new Date(new Date().toLocaleString("en-US", { timeZone: "Asia/Seoul" }));
-            return kst.getMonth() + 1 === 12 && kst.getDate() >= 25;
-        }
-
-        async function loadWishTree() {
-            const lockBadge = document.getElementById("wish-lock-badge");
-            wishPublicDay = isDec25KST();
-
-            if (!isSupabaseConfigured()) {
-                lockBadge.textContent = "Supabase 설정 필요";
-                return;
-            }
-
-            try {
-                const res = await sbFetch("/rpc/get_wish_tree_ornaments", {
-                    method: "POST",
-                    body: JSON.stringify({
-                        p_nickname: getMyNickname(),
-                        p_allow_preview: wishPreviewOpen
-                    })
-                });
-                wishPublicDay = Boolean(res?.is_public_day);
-                wishItems = Array.isArray(res?.items) ? res.items : [];
-
-                if (wishPublicDay) {
-                    lockBadge.textContent = "🎉 12월 25일 공개 중! 모두의 소원 열림";
-                } else if (wishPreviewOpen) {
-                    lockBadge.textContent = "👁️ 미리보기 모드 (실제 공개: 12월 25일)";
-                } else {
-                    lockBadge.textContent = "🔒 12월 25일 공개 예정 (내 소원만 표시)";
-                }
-                renderWishTree();
-            } catch (err) {
-                console.error("소원 트리 조회 실패:", err);
-                showToast("소원 트리를 불러오지 못했습니다.", "⚠️");
-            }
-        }
-
-        function renderWishTree() {
-            const layer = document.getElementById("wish-ornaments-layer");
-            const countLabel = document.getElementById("wish-count-label");
-            countLabel.textContent = `${wishItems.length}개`;
-            layer.innerHTML = "";
-
-            const myName = getMyNickname();
-
-            wishItems.forEach((item, idx) => {
-                const [leftPct, topPct] = ORNAMENT_SLOTS[idx % ORNAMENT_SLOTS.length];
-                const jitterX = ((idx * 17) % 7) - 3;
-                const jitterY = ((idx * 13) % 5) - 2;
-
-                const btn = document.createElement("button");
-                btn.type = "button";
-                btn.className = "ornament-ball absolute -translate-x-1/2 -translate-y-1/2 flex flex-col items-center group cursor-pointer";
-                btn.style.left = `${leftPct + jitterX}%`;
-                btn.style.top = `${topPct + jitterY}%`;
-
-                const canReadWish = wishPublicDay || wishPreviewOpen || (myName && item.nickname === myName);
-                const ballClass = ["crimson", "gold", "emerald", "sky", "plum"].includes(item.color)
-                    ? `ornament-${item.color}`
-                    : "ornament-crimson";
-
-                btn.innerHTML = `
-                    <span class="w-9 h-9 sm:w-10 sm:h-10 rounded-full ${ballClass} border border-amber-200/70 shadow-lg flex items-center justify-center text-base sm:text-lg">
-                        ${item.icon || "🔮"}
-                    </span>
-                    <span class="mt-0.5 px-1.5 py-0.5 rounded bg-slate-950/80 border border-amber-200/30 text-[10px] font-bold text-amber-100 whitespace-nowrap max-w-[78px] truncate">
-                        ${item.nickname}
-                    </span>
-                `;
-
-                btn.addEventListener("click", (e) => {
-                    const rect = btn.getBoundingClientRect();
-                    spawnCardSparkles(rect.left + rect.width / 2, rect.top + rect.height / 2, 16);
-
-                    if (!canReadWish) {
-                        audioEngine.playLockedKnock();
-                        showToast(`${item.nickname}님의 소원은 12월 25일에 공개됩니다!`, "🔒");
-                        return;
-                    }
-                    audioEngine.playOrnamentSparkle();
-                    document.getElementById("wish-detail-icon").textContent = item.icon || "🔮";
-                    document.getElementById("wish-detail-owner").textContent = `${item.nickname}님의 소원`;
-                    document.getElementById("wish-detail-text").textContent = `"${item.wish}"`;
-                    document.getElementById("wish-detail-modal").classList.remove("modal-hidden");
-                    e.stopPropagation();
-                });
-
-                layer.appendChild(btn);
-            });
-        }
-
-        document.getElementById("open-wish-modal-btn").addEventListener("click", () => {
-            document.getElementById("wish-nickname-input").value = getMyNickname();
-            document.getElementById("wish-modal").classList.remove("modal-hidden");
-        });
-        document.getElementById("wish-modal-close").addEventListener("click", () => {
-            document.getElementById("wish-modal").classList.add("modal-hidden");
-        });
-        document.getElementById("wish-detail-close").addEventListener("click", () => {
-            document.getElementById("wish-detail-modal").classList.add("modal-hidden");
-        });
-        document.getElementById("wish-preview-toggle-btn").addEventListener("click", async () => {
-            wishPreviewOpen = !wishPreviewOpen;
-            document.getElementById("wish-preview-toggle-btn").textContent =
-                `👁️ 25일 공개 미리보기: ${wishPreviewOpen ? "ON" : "OFF"}`;
-            audioEngine.playOrnamentSparkle();
-            await loadWishTree();
-        });
-
-        document.getElementById("submit-wish-btn").addEventListener("click", async () => {
-            const nick = (document.getElementById("wish-nickname-input").value || getMyNickname()).trim();
-            const wish = document.getElementById("wish-text-input").value.trim();
-            const color = document.getElementById("wish-color-select").value;
-            const icon = document.getElementById("wish-icon-select").value;
-
-            if (!nick) return showToast("오너먼트에 적힐 이름을 입력해 주세요.", "⚠️");
-            if (wish.length < 2) return showToast("소원을 2자 이상 입력해 주세요.", "⚠️");
-
-            try {
-                const res = await sbFetch("/rpc/insert_wish_ornament", {
-                    method: "POST",
-                    body: JSON.stringify({ p_nickname: nick, p_wish: wish, p_color: color, p_icon: icon })
-                });
-                if (!res?.ok) {
-                    showToast("소원 등록에 실패했습니다.", "⚠️");
-                    return;
-                }
-                document.getElementById("wish-text-input").value = "";
-                document.getElementById("wish-modal").classList.add("modal-hidden");
-                audioEngine.playWishHangSound();
-                launchCelebrationConfetti();
-                showToast(`${nick}님의 소원 오너먼트가 트리에 걸렸어요!`, "🎄");
-                await loadWishTree();
-            } catch (err) {
-                console.error("소원 등록 오류:", err);
-                showToast("소원 저장 중 오류가 발생했습니다.", "⚠️");
-            }
-        });
     </script>
 </body>
 </html>
