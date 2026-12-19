@@ -1564,7 +1564,7 @@
                 btn.style.left = `${leftPct + jitterX}%`;
                 btn.style.top = `${topPct + jitterY}%`;
 
-                const canReadWish = true;
+                const canReadWish = wishPublicDay || (myName && item.nickname === myName);
                 const ballClass = ["crimson", "gold", "emerald", "sky", "plum"].includes(item.color)
                     ? `ornament-${item.color}`
                     : "ornament-crimson";
