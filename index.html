@@ -447,10 +447,6 @@
                         class="px-4 py-2.5 rounded-xl bg-amber-400 hover:bg-amber-300 active:scale-95 text-slate-950 font-bold text-sm transition shadow-lg">
                         ✨ 소원 오너먼트 걸기
                     </button>
-                    <button id="wish-preview-toggle-btn" type="button"
-                        class="px-3.5 py-2.5 rounded-xl bg-white/10 hover:bg-white/20 border border-white/15 text-slate-200 text-xs font-medium transition">
-                        👁️ 25일 공개 미리보기: OFF
-                    </button>
                 </div>
             </div>
 
@@ -1484,7 +1480,6 @@
          * 7. 내년의 소원 트리 로직 + 탭 전환 + 연타 방지
          */
         let isSubmittingWish = false;
-        let wishPreviewOpen = false;
         let wishItems = [];
         let wishPublicDay = false;
 
@@ -1522,30 +1517,25 @@
         async function loadWishTree() {
             const lockBadge = document.getElementById("wish-lock-badge");
             wishPublicDay = isDec25KST();
-
+                
             if (!isSupabaseConfigured()) {
                 lockBadge.textContent = "Supabase 설정 필요";
                 return;
             }
-
+        
             try {
                 const res = await sbFetch("/rpc/get_wish_tree_ornaments", {
                     method: "POST",
                     body: JSON.stringify({
-                        p_nickname: getMyNickname(),
-                        p_allow_preview: wishPreviewOpen
+                        p_nickname: getMyNickname()
                     })
                 });
                 wishPublicDay = Boolean(res?.is_public_day);
                 wishItems = Array.isArray(res?.items) ? res.items : [];
-
-                if (wishPublicDay) {
-                    lockBadge.textContent = "🎉 12월 25일 공개 중! 모두의 소원 열림";
-                } else if (wishPreviewOpen) {
-                    lockBadge.textContent = "👁️ 미리보기 모드 (실제 공개: 12월 25일)";
-                } else {
-                    lockBadge.textContent = "🔒 12월 25일 공개 예정 (내 소원만 표시)";
-                }
+            
+                lockBadge.textContent = wishPublicDay
+                    ? "🎉 12월 25일 공개 중! 모두의 소원 열림"
+                    : "🎄 전체 소원 표시 중 (12월 25일 이전에도 열람 가능)";
                 renderWishTree();
             } catch (err) {
                 console.error("소원 트리 조회 실패:", err);
@@ -1574,7 +1564,7 @@
                 btn.style.left = `${leftPct + jitterX}%`;
                 btn.style.top = `${topPct + jitterY}%`;
 
-                const canReadWish = wishPublicDay || wishPreviewOpen || (myName && item.nickname === myName);
+                const canReadWish = true;
                 const ballClass = ["crimson", "gold", "emerald", "sky", "plum"].includes(item.color)
                     ? `ornament-${item.color}`
                     : "ornament-crimson";
@@ -1631,14 +1621,7 @@
         document.getElementById("wish-detail-modal").addEventListener("click", (e) => {
             if (e.target === e.currentTarget) e.currentTarget.classList.add("modal-hidden");
         });
-        document.getElementById("wish-preview-toggle-btn").addEventListener("click", async () => {
-            wishPreviewOpen = !wishPreviewOpen;
-            document.getElementById("wish-preview-toggle-btn").textContent =
-                `👁️ 25일 공개 미리보기: ${wishPreviewOpen ? "ON" : "OFF"}`;
-            audioEngine.playOrnamentSparkle();
-            await loadWishTree();
-        });
-
+        
         document.getElementById("submit-wish-btn").addEventListener("click", async () => {
             if (isSubmittingWish) return;
 
