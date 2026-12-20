@@ -141,7 +141,6 @@
             aspect-ratio: 1 / 1;
             position: relative;
         }
-
         .door-card {
             width: 100%;
             height: 100%;
@@ -150,11 +149,9 @@
             border-radius: 1rem;
             transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
         }
-
         .door-container:hover .door-card:not(.is-locked) {
             transform: translateY(-4px) scale(1.03);
         }
-
         .door-interior {
             position: absolute;
             inset: 0;
@@ -171,7 +168,6 @@
             overflow: hidden;
             z-index: 1;
         }
-
         .door-glow {
             position: absolute;
             inset: -10%;
@@ -181,12 +177,10 @@
             pointer-events: none;
             transition: opacity 0.5s ease, transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
         }
-
         .door-card.is-opened .door-glow {
             opacity: 1;
             transform: scale(1.15);
         }
-
         .door-leaf {
             position: absolute;
             inset: 0;
@@ -196,16 +190,13 @@
             transition: transform 0.85s cubic-bezier(0.22, 1.25, 0.36, 1), box-shadow 0.5s ease;
             z-index: 2;
         }
-
         .door-card.is-opened .door-leaf {
             transform: rotateY(-132deg);
             box-shadow: 12px 12px 24px rgba(0, 0, 0, 0.55);
         }
-
         .door-container:hover .door-card.is-opened .door-leaf {
             transform: rotateY(-142deg);
         }
-
         .leaf-front, .leaf-back {
             position: absolute;
             inset: 0;
@@ -218,13 +209,11 @@
             justify-content: center;
             padding: 0.75rem;
         }
-
         .leaf-front {
             border: 1px solid rgba(253, 230, 138, 0.35);
             box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.55), inset 0 1px 1px rgba(255, 255, 255, 0.3);
             overflow: hidden;
         }
-
         .leaf-front::after {
             content: '';
             position: absolute;
@@ -233,7 +222,6 @@
             border-radius: 0.75rem;
             pointer-events: none;
         }
-
         .door-knob {
             position: absolute;
             right: 9px;
@@ -245,7 +233,6 @@
             background: radial-gradient(circle at 30% 30%, #fef08a, #d97706);
             box-shadow: 0 0 6px rgba(253, 224, 71, 0.8);
         }
-
         .leaf-back {
             transform: rotateY(180deg);
             background: linear-gradient(135deg, #78350f 0%, #451a03 100%);
@@ -260,9 +247,7 @@
             60% { transform: translateX(-4px) rotate(-1deg); }
             80% { transform: translateX(4px) rotate(1deg); }
         }
-        .shake-anim {
-            animation: shake 0.45s ease-in-out;
-        }
+        .shake-anim { animation: shake 0.45s ease-in-out; }
 
         @keyframes popCard {
             0% { transform: scale(1); }
@@ -270,9 +255,7 @@
             70% { transform: scale(0.97); }
             100% { transform: scale(1); }
         }
-        .pop-anim {
-            animation: popCard 0.55s cubic-bezier(0.34, 1.56, 0.64, 1);
-        }
+        .pop-anim { animation: popCard 0.55s cubic-bezier(0.34, 1.56, 0.64, 1); }
 
         .theme-crimson { background: linear-gradient(135deg, #b91c1c 0%, #7f1d1d 100%); }
         .theme-emerald { background: linear-gradient(135deg, #065f46 0%, #022c22 100%); }
@@ -284,7 +267,7 @@
         }
 
         .wish-tree-stage {
-            background: radial-gradient(circle at 50% 25%, rgba(251, 191, 36, 0.14), rgba(6, 24, 22, 0.85) 70%);
+            background: radial-gradient(circle at 50% 35%, rgba(251, 191, 36, 0.14), rgba(6, 24, 22, 0.9) 72%);
         }
         .tree-layer {
             clip-path: polygon(50% 0%, 10% 100%, 90% 100%);
@@ -301,6 +284,38 @@
         .ornament-emerald { background: radial-gradient(circle at 30% 30%, #a7f3d0, #10b981 55%, #064e3b); }
         .ornament-sky     { background: radial-gradient(circle at 30% 30%, #bae6fd, #0ea5e9 55%, #0c4a6e); }
         .ornament-plum    { background: radial-gradient(circle at 30% 30%, #f5d0fe, #c026d3 55%, #581c87); }
+
+        /* 눈사람 스타일 */
+        .snowman-wrap {
+            transition: transform 0.22s ease, filter 0.22s ease;
+            cursor: pointer;
+        }
+        .snowman-wrap:hover {
+            transform: translateY(-4px) scale(1.06);
+            filter: drop-shadow(0 0 12px rgba(186, 230, 253, 0.65));
+        }
+        .scarf-crimson { background: linear-gradient(90deg, #e11d48, #fb7185); }
+        .scarf-emerald { background: linear-gradient(90deg, #059669, #34d399); }
+        .scarf-gold    { background: linear-gradient(90deg, #d97706, #fde047); }
+        .scarf-sky     { background: linear-gradient(90deg, #0284c7, #7dd3fc); }
+        .scarf-plum    { background: linear-gradient(90deg, #9333ea, #e879f9); }
+
+        /* 종이 느낌 편지지 */
+        .paper-sheet {
+            background:
+                repeating-linear-gradient(
+                    to bottom,
+                    transparent 0px,
+                    transparent 31px,
+                    rgba(180, 145, 95, 0.28) 32px
+                ),
+                linear-gradient(180deg, #fdf6e3 0%, #f6ead0 100%);
+            color: #3b2613;
+            box-shadow:
+                inset 0 0 36px rgba(161, 118, 66, 0.22),
+                0 18px 40px rgba(0, 0, 0, 0.45);
+            border: 1px solid rgba(180, 145, 95, 0.55);
+        }
 
         .modal-backdrop {
             backdrop-filter: blur(8px);
@@ -335,7 +350,7 @@
 
     <div class="fairy-lights" aria-hidden="true" id="fairy-lights"></div>
 
-    <div class="relative z-10 max-w-5xl mx-auto px-4 sm:px-6 pt-4 pb-16">
+    <div class="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 pt-4 pb-16">
 
         <header class="text-center mb-6 sm:mb-8">
             <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/10 border border-amber-300/30 text-amber-200 text-xs sm:text-sm font-medium mb-3 shadow-lg backdrop-blur-md">
@@ -426,7 +441,7 @@
             <div id="calendar-grid" class="grid grid-cols-3 sm:grid-cols-5 gap-3 sm:gap-5"></div>
         </main>
 
-        <!-- 뷰 2: 내년의 소원 트리 -->
+        <!-- 뷰 2: 내년의 소원 트리 + 눈사람 마을 -->
         <section id="view-wish-tree" class="hidden mt-6 rounded-3xl border border-amber-300/30 bg-white/5 backdrop-blur-md p-5 sm:p-8 shadow-2xl">
             <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-5 border-b border-white/10">
                 <div>
@@ -435,17 +450,22 @@
                         <span id="wish-lock-badge">12월 25일 공개 예정</span>
                     </div>
                     <h2 class="font-serif-kr text-2xl sm:text-3xl font-bold text-amber-100">
-                        내년의 소원 트리
+                        내년의 소원 트리 & 눈사람 광장
                     </h2>
                     <p class="text-xs sm:text-sm text-slate-300 mt-1">
-                        소원을 적으면 트리에 이름표가 달린 오너먼트가 걸립니다. 다른 사람의 소원은 <strong>12월 25일</strong>에 공개돼요.
+                        소원을 적으면 트리에 오너먼트가 걸리고, 눈사람을 꾸며 옆에 둘 수 있어요. 눈사람에게 보낸 편지는 <strong>만든 사람만</strong> 읽을 수 있습니다.
                     </p>
                 </div>
 
-                <div class="flex flex-wrap items-center gap-2">
+                <!-- 소원 오너먼트 걸기 + 바로 밑 눈사람 만들기 버튼 -->
+                <div class="flex flex-col items-stretch sm:items-end gap-2 shrink-0">
                     <button id="open-wish-modal-btn" type="button"
                         class="px-4 py-2.5 rounded-xl bg-amber-400 hover:bg-amber-300 active:scale-95 text-slate-950 font-bold text-sm transition shadow-lg">
                         ✨ 소원 오너먼트 걸기
+                    </button>
+                    <button id="open-snowman-modal-btn" type="button"
+                        class="px-4 py-2.5 rounded-xl bg-sky-400 hover:bg-sky-300 active:scale-95 text-slate-950 font-bold text-sm transition shadow-lg">
+                        ⛄ 나만의 눈사람 만들기
                     </button>
                 </div>
             </div>
@@ -455,24 +475,51 @@
                 <span class="text-base shrink-0">⚠️</span>
                 <div class="space-y-0.5 leading-relaxed">
                     <p class="font-bold text-amber-200">작성 전 주의사항</p>
-                    <p>12월 25일이 되면 트리에 걸린 소원과 작성자 이름이 <strong>모두에게 공개</strong>됩니다. 실명, 학교·반, 연락처, 주소, 비밀번호, 계좌 등 개인정보나 민감한 내용은 적지 마세요. (닉네임 사용 권장)</p>
+                    <p>12월 25일이 되면 트리의 소원이 <strong>모두에게 공개</strong>됩니다. 실명, 학교·반, 연락처, 비밀번호 등 개인정보는 적지 마세요. 눈사람 편지는 제작자 본인만 열람합니다.</p>
                 </div>
             </div>
 
-            <!-- 트리 무대 -->
-            <div class="mt-6 wish-tree-stage relative rounded-3xl border border-white/10 py-10 px-4 flex flex-col items-center overflow-hidden">
-                <div class="text-5xl sm:text-6xl mb-1 drop-shadow-[0_0_22px_rgba(253,224,71,0.95)]">⭐</div>
+            <!-- 페이지네이션 바 -->
+            <div class="mt-5 flex items-center justify-between gap-3">
+                <button id="tree-prev-page-btn" type="button"
+                    class="px-4 py-2 rounded-xl bg-white/10 hover:bg-white/20 disabled:opacity-35 disabled:pointer-events-none border border-white/15 text-sm font-bold text-amber-100 transition">
+                    ← 이전 트리
+                </button>
+                <div class="text-center">
+                    <span id="tree-page-label" class="text-sm sm:text-base font-bold text-amber-200">1번째 트리</span>
+                    <p class="text-[11px] text-slate-400">페이지당 최대 18개 오너먼트 · 6개 눈사람</p>
+                </div>
+                <button id="tree-next-page-btn" type="button"
+                    class="px-4 py-2 rounded-xl bg-white/10 hover:bg-white/20 disabled:opacity-35 disabled:pointer-events-none border border-white/15 text-sm font-bold text-amber-100 transition">
+                    다음 트리 →
+                </button>
+            </div>
 
-                <div id="wish-tree-canvas" class="relative w-full max-w-2xl h-[540px] sm:h-[620px] flex items-center justify-center">
-                    <div class="absolute top-3 w-[60%] h-[36%] tree-layer bg-gradient-to-b from-emerald-500/85 to-emerald-900/90 shadow-lg"></div>
-                    <div class="absolute top-[24%] w-[78%] h-[40%] tree-layer bg-gradient-to-b from-emerald-600/85 to-emerald-950/95 shadow-xl"></div>
-                    <div class="absolute top-[47%] w-[98%] h-[45%] tree-layer bg-gradient-to-b from-emerald-700/85 to-[#042f2e] shadow-2xl"></div>
-                    <div class="absolute bottom-0 w-20 h-14 rounded-b-lg bg-gradient-to-b from-amber-900 to-stone-950 border-t border-amber-700/40"></div>
-                    <div id="wish-ornaments-layer" class="relative z-10 w-full h-full"></div>
+            <!-- 트리 + 양옆 눈사람 스테이지 -->
+            <div class="mt-4 wish-tree-stage relative rounded-3xl border border-white/10 py-8 px-3 sm:px-6 overflow-hidden">
+                <div class="grid grid-cols-1 lg:grid-cols-12 items-end gap-4">
+                    <!-- 왼쪽 눈사람들 -->
+                    <div id="snowman-left-zone" class="lg:col-span-3 flex flex-wrap lg:flex-nowrap justify-center items-end gap-3 min-h-[150px] pb-2 order-2 lg:order-1"></div>
+
+                    <!-- 중앙 크리스마스 트리 -->
+                    <div class="lg:col-span-6 flex flex-col items-center order-1 lg:order-2">
+                        <div class="text-5xl sm:text-6xl mb-1 drop-shadow-[0_0_22px_rgba(253,224,71,0.95)]">⭐</div>
+                        <div id="wish-tree-canvas" class="relative w-full max-w-xl h-[500px] sm:h-[580px] flex items-center justify-center">
+                            <div class="absolute top-3 w-[60%] h-[36%] tree-layer bg-gradient-to-b from-emerald-500/85 to-emerald-900/90 shadow-lg"></div>
+                            <div class="absolute top-[24%] w-[78%] h-[40%] tree-layer bg-gradient-to-b from-emerald-600/85 to-emerald-950/95 shadow-xl"></div>
+                            <div class="absolute top-[47%] w-[98%] h-[45%] tree-layer bg-gradient-to-b from-emerald-700/85 to-[#042f2e] shadow-2xl"></div>
+                            <div class="absolute bottom-0 w-20 h-14 rounded-b-lg bg-gradient-to-b from-amber-900 to-stone-950 border-t border-amber-700/40"></div>
+                            <div id="wish-ornaments-layer" class="relative z-10 w-full h-full"></div>
+                        </div>
+                    </div>
+
+                    <!-- 오른쪽 눈사람들 -->
+                    <div id="snowman-right-zone" class="lg:col-span-3 flex flex-wrap lg:flex-nowrap justify-center items-end gap-3 min-h-[150px] pb-2 order-3"></div>
                 </div>
 
-                <div class="mt-5 text-sm text-slate-300">
-                    걸린 오너먼트: <strong id="wish-count-label" class="text-amber-300">0개</strong>
+                <div class="mt-6 flex flex-wrap items-center justify-center gap-4 text-xs sm:text-sm text-slate-300 border-t border-white/10 pt-4">
+                    <span>이 트리 오너먼트: <strong id="wish-count-label" class="text-amber-300">0개</strong></span>
+                    <span>이 광장 눈사람: <strong id="snowman-count-label" class="text-sky-300">0개</strong></span>
                 </div>
             </div>
         </section>
@@ -489,75 +536,42 @@
     <!-- 명언 팝업 모달 -->
     <div id="quote-modal" class="fixed inset-0 z-50 flex items-center justify-center p-4 modal-backdrop modal-hidden" role="dialog" aria-modal="true" aria-labelledby="modal-date-title">
         <div class="modal-panel relative w-full max-w-lg max-h-[90vh] overflow-y-auto rounded-3xl bg-gradient-to-b from-[#132e2b] via-[#0d2126] to-[#08151a] border-2 border-amber-300/40 p-6 sm:p-8 shadow-[0_25px_60px_rgba(0,0,0,0.85)] text-center">
-
             <div class="absolute -top-24 left-1/2 -translate-x-1/2 w-64 h-48 bg-amber-400/20 rounded-full blur-3xl pointer-events-none"></div>
-
             <button id="modal-close-x" type="button" aria-label="닫기"
-                class="absolute top-4 right-4 w-9 h-9 rounded-full bg-white/10 hover:bg-white/20 text-slate-300 hover:text-white flex items-center justify-center transition">
-                ✕
-            </button>
-
+                class="absolute top-4 right-4 w-9 h-9 rounded-full bg-white/10 hover:bg-white/20 text-slate-300 hover:text-white flex items-center justify-center transition">✕</button>
             <div id="modal-icon" class="text-5xl sm:text-6xl mb-3 drop-shadow-md animate-bounce">🎄</div>
             <div class="inline-block px-3.5 py-1 rounded-full bg-amber-400/20 border border-amber-300/40 text-amber-200 text-xs sm:text-sm font-semibold tracking-wide mb-4">
                 <span id="modal-date-title">12월 1일의 선물</span>
             </div>
-
             <div class="relative my-3 px-2 sm:px-4">
                 <span class="block text-3xl text-amber-400/50 font-serif leading-none mb-1">“</span>
-                <p id="modal-quote-text" class="font-serif-kr text-lg sm:text-2xl text-amber-50 font-bold leading-relaxed break-keep">
-                    명언 내용이 여기에 표시됩니다.
-                </p>
+                <p id="modal-quote-text" class="font-serif-kr text-lg sm:text-2xl text-amber-50 font-bold leading-relaxed break-keep"></p>
                 <span class="block text-3xl text-amber-400/50 font-serif leading-none mt-2">”</span>
             </div>
-
-            <p id="modal-quote-author" class="text-sm sm:text-base text-amber-300/90 font-medium mt-2">
-                - 저자 이름 -
-            </p>
-
+            <p id="modal-quote-author" class="text-sm sm:text-base text-amber-300/90 font-medium mt-2"></p>
             <div class="mt-6 p-3.5 rounded-2xl bg-white/5 border border-white/10 text-left flex items-start gap-3">
                 <span class="text-xl shrink-0 mt-0.5">🕯️</span>
                 <div>
                     <p class="text-xs font-semibold text-emerald-300 uppercase tracking-wider">오늘의 작은 겨울 온기</p>
-                    <p id="modal-wish-text" class="text-xs sm:text-sm text-slate-200/90 mt-0.5 leading-relaxed">
-                        따뜻한 코코아 한 잔을 마시며 오늘 수고한 나 자신을 칭찬해 주세요.
-                    </p>
+                    <p id="modal-wish-text" class="text-xs sm:text-sm text-slate-200/90 mt-0.5 leading-relaxed"></p>
                 </div>
             </div>
-
             <div class="mt-5 p-4 rounded-2xl bg-slate-950/50 border border-amber-300/20 text-left space-y-2.5">
                 <div class="flex items-center justify-between">
-                    <label for="recipient-select" class="text-xs font-semibold text-amber-200">
-                        💌 등록된 이름 목록에서 선택해 명언 보내기
-                    </label>
-                    <button id="refresh-users-btn" type="button" class="text-[11px] text-slate-300 hover:text-amber-200 underline">
-                        목록 새로고침
-                    </button>
+                    <label for="recipient-select" class="text-xs font-semibold text-amber-200">💌 등록된 이름 목록에서 선택해 명언 보내기</label>
+                    <button id="refresh-users-btn" type="button" class="text-[11px] text-slate-300 hover:text-amber-200 underline">목록 새로고침</button>
                 </div>
-
-                <select id="recipient-select"
-                    class="w-full px-3 py-2 rounded-xl bg-slate-900 border border-white/20 text-sm text-white focus:outline-none focus:border-amber-400">
-                    <option value="">받는 사람 목록 불러오는 중...</option>
-                </select>
-
+                <select id="recipient-select" class="w-full px-3 py-2 rounded-xl bg-slate-900 border border-white/20 text-sm text-white"></select>
                 <input id="send-message-input" type="text" maxlength="120" placeholder="함께 전할 짧은 메시지 (선택)"
-                    class="w-full px-3 py-2 rounded-xl bg-slate-900 border border-white/20 text-sm text-white placeholder-slate-400 focus:outline-none focus:border-amber-400">
-
+                    class="w-full px-3 py-2 rounded-xl bg-slate-900 border border-white/20 text-sm text-white placeholder-slate-400">
                 <button id="send-quote-btn" type="button"
-                    class="w-full py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 active:scale-95 text-slate-950 font-bold text-sm transition">
-                    선택한 사람에게 명언 보내기
-                </button>
+                    class="w-full py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 active:scale-95 text-slate-950 font-bold text-sm transition">선택한 사람에게 명언 보내기</button>
             </div>
-
             <div class="mt-6 flex flex-wrap items-center justify-center gap-3">
                 <button id="copy-quote-btn" type="button"
-                    class="flex-1 sm:flex-initial inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-amber-400 hover:bg-amber-300 active:scale-95 text-slate-950 font-bold text-sm transition shadow-lg shadow-amber-500/20">
-                    <span>📋</span>
-                    <span>명언 복사하기</span>
-                </button>
+                    class="flex-1 sm:flex-initial inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-amber-400 hover:bg-amber-300 active:scale-95 text-slate-950 font-bold text-sm transition shadow-lg">📋 명언 복사하기</button>
                 <button id="modal-close-btn" type="button"
-                    class="flex-1 sm:flex-initial inline-flex items-center justify-center px-5 py-2.5 rounded-xl bg-white/10 hover:bg-white/20 active:scale-95 text-slate-200 font-medium text-sm transition">
-                    닫기
-                </button>
+                    class="flex-1 sm:flex-initial inline-flex items-center justify-center px-5 py-2.5 rounded-xl bg-white/10 hover:bg-white/20 active:scale-95 text-slate-200 font-medium text-sm transition">닫기</button>
             </div>
         </div>
     </div>
@@ -569,23 +583,19 @@
                 <h3 class="text-lg font-bold text-amber-200">🔮 내년 소원 오너먼트 걸기</h3>
                 <button id="wish-modal-close" type="button" class="w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 text-slate-200">✕</button>
             </div>
-
             <p class="text-xs text-rose-200 bg-rose-500/15 border border-rose-400/30 rounded-xl p-3 leading-relaxed">
                 ⚠️ 12월 25일 공개 시 모두가 읽을 수 있습니다. 개인정보·비밀번호·남을 비방하는 글은 피해주세요.
             </p>
-
             <div>
                 <label class="block text-xs text-slate-300 mb-1">오너먼트에 적힐 이름</label>
                 <input id="wish-nickname-input" type="text" maxlength="20" placeholder="미입력 시 등록된 내 이름 사용"
                     class="w-full px-3.5 py-2 rounded-xl bg-slate-950/70 border border-white/20 text-sm text-white">
             </div>
-
             <div>
                 <label class="block text-xs text-slate-300 mb-1">내년에 이루고 싶은 소원 (최대 140자)</label>
                 <textarea id="wish-text-input" rows="3" maxlength="140" placeholder="예: 건강하게 운동 루틴 지키기, 새로운 프로젝트 완성하기"
                     class="w-full px-3.5 py-2 rounded-xl bg-slate-950/70 border border-white/20 text-sm text-white"></textarea>
             </div>
-
             <div class="grid grid-cols-2 gap-3">
                 <div>
                     <label class="block text-xs text-slate-300 mb-1">색상</label>
@@ -609,11 +619,8 @@
                     </select>
                 </div>
             </div>
-
             <button id="submit-wish-btn" type="button"
-                class="w-full py-2.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-bold text-sm transition">
-                트리에 오너먼트 달기
-            </button>
+                class="w-full py-2.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-bold text-sm transition">트리에 오너먼트 달기</button>
         </div>
     </div>
 
@@ -623,9 +630,113 @@
             <div id="wish-detail-icon" class="text-5xl">🔮</div>
             <p id="wish-detail-owner" class="text-sm font-bold text-amber-300"></p>
             <p id="wish-detail-text" class="font-serif-kr text-base text-amber-50 leading-relaxed break-keep"></p>
-            <button id="wish-detail-close" type="button" class="mt-2 px-5 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-sm text-slate-200">
-                닫기
-            </button>
+            <button id="wish-detail-close" type="button" class="mt-2 px-5 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-sm text-slate-200">닫기</button>
+        </div>
+    </div>
+
+    <!-- 눈사람 만들기 모달 -->
+    <div id="snowman-create-modal" class="fixed inset-0 z-50 flex items-center justify-center p-4 modal-backdrop modal-hidden" role="dialog" aria-modal="true">
+        <div class="modal-panel w-full max-w-md rounded-3xl bg-[#0d2328] border border-sky-300/40 p-6 text-left shadow-2xl space-y-4">
+            <div class="flex items-center justify-between">
+                <h3 class="text-lg font-bold text-sky-200">⛄ 나만의 눈사람 꾸미기</h3>
+                <button id="snowman-create-close" type="button" class="w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 text-slate-200">✕</button>
+            </div>
+
+            <!-- 실시간 미리보기 -->
+            <div class="rounded-2xl bg-slate-950/60 border border-white/10 py-5 flex flex-col items-center justify-end min-h-[175px]">
+                <div id="snowman-preview-mount"></div>
+            </div>
+
+            <div>
+                <label class="block text-xs text-slate-300 mb-1">눈사람 위에 뜰 이름</label>
+                <input id="snowman-nickname-input" type="text" maxlength="20" placeholder="미입력 시 등록된 내 이름 사용"
+                    class="w-full px-3.5 py-2 rounded-xl bg-slate-950/70 border border-white/20 text-sm text-white">
+            </div>
+
+            <div class="grid grid-cols-3 gap-2.5">
+                <div>
+                    <label class="block text-xs text-slate-300 mb-1">모자/장식</label>
+                    <select id="snowman-hat-select" class="w-full px-2.5 py-2 rounded-xl bg-slate-900 border border-white/20 text-sm text-white">
+                        <option value="🎩">🎩 실크햇</option>
+                        <option value="🎅">🎅 산타모</option>
+                        <option value="👑">👑 왕관</option>
+                        <option value="🎧">🎧 헤드셋</option>
+                        <option value="none">없음</option>
+                    </select>
+                </div>
+                <div>
+                    <label class="block text-xs text-slate-300 mb-1">목도리</label>
+                    <select id="snowman-scarf-select" class="w-full px-2.5 py-2 rounded-xl bg-slate-900 border border-white/20 text-sm text-white">
+                        <option value="crimson">레드</option>
+                        <option value="emerald">그린</option>
+                        <option value="gold">골드</option>
+                        <option value="sky">스카이</option>
+                        <option value="plum">퍼플</option>
+                    </select>
+                </div>
+                <div>
+                    <label class="block text-xs text-slate-300 mb-1">소품</label>
+                    <select id="snowman-acc-select" class="w-full px-2.5 py-2 rounded-xl bg-slate-900 border border-white/20 text-sm text-white">
+                        <option value="🥕">🥕 당근코</option>
+                        <option value="❄️">❄️ 눈꽃</option>
+                        <option value="⭐">⭐ 별</option>
+                        <option value="🎀">🎀 리본</option>
+                        <option value="🧸">🧸 곰인형</option>
+                    </select>
+                </div>
+            </div>
+
+            <div>
+                <div class="flex items-center justify-between text-xs text-slate-300 mb-1">
+                    <span>눈사람 크기</span>
+                    <strong id="snowman-scale-label" class="text-sky-300">100%</strong>
+                </div>
+                <input id="snowman-scale-input" type="range" min="0.75" max="1.3" step="0.05" value="1" class="w-full accent-sky-400">
+            </div>
+
+            <button id="submit-snowman-btn" type="button"
+                class="w-full py-2.5 rounded-xl bg-sky-400 hover:bg-sky-300 text-slate-950 font-bold text-sm transition">광장에 눈사람 세우기</button>
+        </div>
+    </div>
+
+    <!-- 눈사람 편지(종이 느낌) & 제작자 전용 편지함 모달 -->
+    <div id="snowman-letter-modal" class="fixed inset-0 z-50 flex items-center justify-center p-4 modal-backdrop modal-hidden" role="dialog" aria-modal="true">
+        <div class="modal-panel w-full max-w-lg max-h-[90vh] overflow-y-auto rounded-3xl paper-sheet p-6 sm:p-7 space-y-4">
+            <div class="flex items-start justify-between border-b border-amber-900/20 pb-3">
+                <div>
+                    <p class="text-xs font-semibold text-amber-800/80">✉️ SNOWMAN POST</p>
+                    <h3 id="letter-modal-title" class="font-serif-kr text-xl font-bold text-[#3b2613]">눈사람에게 편지 쓰기</h3>
+                </div>
+                <button id="snowman-letter-close" type="button" class="w-8 h-8 rounded-full bg-amber-900/10 hover:bg-amber-900/20 text-[#3b2613] font-bold">✕</button>
+            </div>
+
+            <div class="space-y-2">
+                <label class="block text-xs font-bold text-[#5c3d1e]">보내는 사람</label>
+                <input id="letter-sender-input" type="text" maxlength="20" placeholder="미입력 시 등록된 내 이름 사용"
+                    class="w-full px-3.5 py-2 rounded-xl bg-white/70 border border-amber-900/30 text-sm text-[#3b2613]">
+            </div>
+
+            <div class="space-y-2">
+                <label class="block text-xs font-bold text-[#5c3d1e]">편지 내용 (이 눈사람을 만든 사람만 읽을 수 있어요)</label>
+                <textarea id="letter-text-input" rows="5" maxlength="500" placeholder="안녕! 올해 함께해서 고마웠어. 내년에도 좋은 일만 가득하길 바랄게."
+                    class="w-full px-4 py-3 rounded-xl bg-white/65 border border-amber-900/30 font-serif-kr text-sm leading-8 text-[#2f1d0e] focus:outline-none"></textarea>
+            </div>
+
+            <div class="flex flex-wrap gap-2.5">
+                <button id="send-snowman-letter-btn" type="button"
+                    class="flex-1 py-2.5 rounded-xl bg-[#8b2635] hover:bg-[#6f1d29] text-amber-50 font-bold text-sm transition shadow">
+                    💌 비밀 편지 보내기
+                </button>
+                <button id="read-my-letters-btn" type="button"
+                    class="px-4 py-2.5 rounded-xl bg-amber-900/15 hover:bg-amber-900/25 text-[#3b2613] font-bold text-sm transition">
+                    🔒 내 편지함 열기
+                </button>
+            </div>
+
+            <div id="snowman-letters-inbox" class="hidden pt-3 border-t border-amber-900/25 space-y-2.5">
+                <p class="text-xs font-bold text-[#5c3d1e]">📬 도착한 비밀 편지</p>
+                <div id="snowman-letters-list" class="space-y-2 text-sm text-[#3b2613]"></div>
+            </div>
         </div>
     </div>
 
@@ -634,9 +745,7 @@
         <div class="modal-panel relative w-full max-w-lg max-h-[85vh] flex flex-col rounded-3xl bg-[#0e2228] border border-white/20 p-6 text-left shadow-2xl">
             <div class="flex items-center justify-between pb-3 border-b border-white/10">
                 <h3 class="text-lg font-bold text-amber-200">💌 받은 명언함</h3>
-                <button id="inbox-close-btn" type="button" class="w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 text-slate-200 flex items-center justify-center">
-                    ✕
-                </button>
+                <button id="inbox-close-btn" type="button" class="w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 text-slate-200 flex items-center justify-center">✕</button>
             </div>
             <div id="inbox-list" class="mt-4 space-y-3 overflow-y-auto pr-1 text-sm text-slate-200">
                 <p class="text-slate-400 text-center py-6">이름을 등록하면 나에게 도착한 명언을 확인할 수 있습니다.</p>
@@ -653,12 +762,8 @@
                 지금까지 열어본 모든 날짜의 문이 다시 닫힙니다. 처음부터 다시 설레는 마음으로 열어보시겠어요?
             </p>
             <div class="flex gap-3 justify-center">
-                <button id="confirm-yes" type="button" class="px-4 py-2 rounded-xl bg-rose-600 hover:bg-rose-500 text-white text-sm font-semibold transition">
-                    네, 초기화할게요
-                </button>
-                <button id="confirm-no" type="button" class="px-4 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-slate-200 text-sm font-medium transition">
-                    취소
-                </button>
+                <button id="confirm-yes" type="button" class="px-4 py-2 rounded-xl bg-rose-600 hover:bg-rose-500 text-white text-sm font-semibold transition">네, 초기화할게요</button>
+                <button id="confirm-no" type="button" class="px-4 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-slate-200 text-sm font-medium transition">취소</button>
             </div>
         </div>
     </div>
@@ -671,7 +776,7 @@
 
     <script>
         /**
-         * 0. Supabase 설정 (토큰 없는 원본 방식)
+         * 0. Supabase 설정
          */
         const SUPABASE_URL = "https://nzeeqpvkkimnuarvryky.supabase.co";
         const SUPABASE_ANON_KEY = "sb_publishable_O6q4g0KCSbzlQvF1wXfaTA_LkuH9Iob";
@@ -700,23 +805,15 @@
         }
 
         async function sbFetch(path, options = {}) {
-            if (!isSupabaseConfigured()) {
-                throw new Error("SUPABASE_URL 또는 SUPABASE_ANON_KEY가 설정되지 않았습니다.");
-            }
+            if (!isSupabaseConfigured()) throw new Error("Supabase 설정 필요");
             const headers = {
                 "apikey": SUPABASE_ANON_KEY,
                 "Authorization": `Bearer ${SUPABASE_ANON_KEY}`,
                 "Content-Type": "application/json",
                 ...(options.headers || {})
             };
-            const res = await fetch(`${SUPABASE_URL}/rest/v1${path}`, {
-                ...options,
-                headers
-            });
-            if (!res.ok) {
-                const errText = await res.text();
-                throw new Error(errText || `HTTP ${res.status}`);
-            }
+            const res = await fetch(`${SUPABASE_URL}/rest/v1${path}`, { ...options, headers });
+            if (!res.ok) throw new Error((await res.text()) || `HTTP ${res.status}`);
             if (res.status === 204) return null;
             const text = await res.text();
             return text ? JSON.parse(text) : null;
@@ -736,24 +833,20 @@
                 await refreshInboxCount();
             } catch (err) {
                 console.error("사용자 목록 조회 실패:", err);
-                showToast("사용자 목록을 불러오지 못했습니다.", "⚠️");
             }
         }
 
         function renderRecipientSelect() {
             const select = document.getElementById("recipient-select");
             const myName = getMyNickname();
-
             if (!isSupabaseConfigured()) {
                 select.innerHTML = `<option value="">Supabase URL/KEY를 먼저 입력하세요</option>`;
                 return;
             }
-
             if (registeredUsers.length === 0) {
                 select.innerHTML = `<option value="">등록된 이름이 없습니다</option>`;
                 return;
             }
-
             select.innerHTML = `<option value="">받는 사람 선택</option>`;
             registeredUsers.forEach((u) => {
                 const opt = document.createElement("option");
@@ -765,100 +858,62 @@
 
         async function registerNickname(nickname) {
             const cleaned = nickname.trim();
-            if (!cleaned) {
-                showToast("이름을 입력해 주세요.", "⚠️");
-                return;
-            }
-
+            if (!cleaned) return showToast("이름을 입력해 주세요.", "⚠️");
             const currentName = getMyNickname();
-
             try {
-                const duplicates = await sbFetch(
-                    `/advent_users?select=id,nickname&nickname=eq.${encodeURIComponent(cleaned)}`
-                );
-                const isDuplicate = Array.isArray(duplicates) && duplicates.length > 0;
-
-                if (isDuplicate) {
-                    if (currentName && currentName === cleaned) {
-                        showToast("현재 사용 중인 이름과 같습니다.", "ℹ️");
-                    } else {
-                        showToast(`"${cleaned}" 이름은 이미 사용 중입니다. 다른 이름을 입력해 주세요.`, "⚠️");
-                    }
+                const duplicates = await sbFetch(`/advent_users?select=id,nickname&nickname=eq.${encodeURIComponent(cleaned)}`);
+                if (Array.isArray(duplicates) && duplicates.length > 0) {
+                    showToast(currentName === cleaned ? "현재 사용 중인 이름과 같습니다." : `"${cleaned}" 이름은 이미 사용 중입니다.`, "⚠️");
                     return;
                 }
-
                 if (currentName) {
-                    const updatedRows = await sbFetch(
-                        `/advent_users?nickname=eq.${encodeURIComponent(currentName)}`,
-                        {
-                            method: "PATCH",
-                            headers: { "Prefer": "return=representation" },
-                            body: JSON.stringify({ nickname: cleaned })
-                        }
-                    );
-
+                    const updatedRows = await sbFetch(`/advent_users?nickname=eq.${encodeURIComponent(currentName)}`, {
+                        method: "PATCH",
+                        headers: { "Prefer": "return=representation" },
+                        body: JSON.stringify({ nickname: cleaned })
+                    });
                     if (!Array.isArray(updatedRows) || updatedRows.length === 0) {
-                        showToast(`기존 이름 "${currentName}"을 수정하지 못했습니다. Supabase UPDATE 권한/RLS 정책을 확인해 주세요.`, "⚠️");
-                        return;
+                        return showToast("기존 이름 수정 권한을 확인해 주세요.", "⚠️");
                     }
-
-                    await sbFetch(`/advent_quotes?sender=eq.${encodeURIComponent(currentName)}`, {
-                        method: "PATCH",
-                        body: JSON.stringify({ sender: cleaned })
-                    });
-                    await sbFetch(`/advent_quotes?recipient=eq.${encodeURIComponent(currentName)}`, {
-                        method: "PATCH",
-                        body: JSON.stringify({ recipient: cleaned })
-                    });
-
+                    await sbFetch(`/advent_quotes?sender=eq.${encodeURIComponent(currentName)}`, { method: "PATCH", body: JSON.stringify({ sender: cleaned }) });
+                    await sbFetch(`/advent_quotes?recipient=eq.${encodeURIComponent(currentName)}`, { method: "PATCH", body: JSON.stringify({ recipient: cleaned }) });
                     setMyNickname(cleaned);
                     document.getElementById("nickname-input").value = "";
                     await loadRegisteredUsers();
-                    showToast(`이름이 "${currentName}"에서 "${cleaned}"(으)로 변경되었습니다.`, "✅");
+                    await loadWishTreeAndSnowmen();
+                    showToast(`이름이 "${cleaned}"(으)로 변경되었습니다.`, "✅");
                 } else {
                     await sbFetch("/advent_users", {
                         method: "POST",
                         headers: { "Prefer": "return=representation" },
                         body: JSON.stringify({ nickname: cleaned })
                     });
-
                     setMyNickname(cleaned);
                     document.getElementById("nickname-input").value = "";
                     await loadRegisteredUsers();
-                    showToast(`"${cleaned}" 이름이 서버에 등록되었습니다.`, "✅");
+                    await loadWishTreeAndSnowmen();
+                    showToast(`"${cleaned}" 이름이 등록되었습니다.`, "✅");
                 }
             } catch (err) {
-                console.error("이름 등록/변경 실패:", err);
+                console.error("이름 등록 실패:", err);
                 showToast("이름 처리 중 오류가 발생했습니다.", "⚠️");
             }
         }
 
         async function sendQuoteToRecipient() {
             const myName = getMyNickname();
-            if (!myName) {
-                showToast("먼저 내 이름을 등록해 주세요! (예: Nyang_bab)", "⚠️");
-                return;
-            }
+            if (!myName) return showToast("먼저 내 이름을 등록해 주세요!", "⚠️");
             const recipient = document.getElementById("recipient-select").value;
-            if (!recipient) {
-                showToast("목록에서 받는 사람을 선택해 주세요.", "⚠️");
-                return;
-            }
+            if (!recipient) return showToast("받는 사람을 선택해 주세요.", "⚠️");
             if (!currentModalItem) return;
-
             const message = document.getElementById("send-message-input").value.trim();
-
             try {
                 await sbFetch("/advent_quotes", {
                     method: "POST",
                     headers: { "Prefer": "return=representation" },
                     body: JSON.stringify({
-                        sender: myName,
-                        recipient,
-                        day: currentModalItem.day,
-                        quote: currentModalItem.quote,
-                        author: currentModalItem.author,
-                        message
+                        sender: myName, recipient, day: currentModalItem.day,
+                        quote: currentModalItem.quote, author: currentModalItem.author, message
                     })
                 });
                 document.getElementById("send-message-input").value = "";
@@ -871,25 +926,18 @@
 
         async function fetchReceivedQuotes(nickname) {
             if (!nickname || !isSupabaseConfigured()) return [];
-            const rows = await sbFetch(
-                `/advent_quotes?select=id,sender,recipient,day,quote,author,message,created_at&recipient=eq.${encodeURIComponent(nickname)}&order=created_at.desc`
-            );
+            const rows = await sbFetch(`/advent_quotes?select=id,sender,recipient,day,quote,author,message,created_at&recipient=eq.${encodeURIComponent(nickname)}&order=created_at.desc`);
             return Array.isArray(rows) ? rows : [];
         }
 
         async function refreshInboxCount() {
             const myName = getMyNickname();
             const badge = document.getElementById("inbox-badge");
-            if (!myName || !isSupabaseConfigured()) {
-                badge.textContent = "0";
-                return;
-            }
+            if (!myName || !isSupabaseConfigured()) return (badge.textContent = "0");
             try {
                 const list = await fetchReceivedQuotes(myName);
                 badge.textContent = String(list.length);
-            } catch (_) {
-                badge.textContent = "0";
-            }
+            } catch (_) { badge.textContent = "0"; }
         }
 
         async function openInboxModal() {
@@ -897,26 +945,15 @@
             const listEl = document.getElementById("inbox-list");
             const myName = getMyNickname();
             inboxModal.classList.remove("modal-hidden");
-
-            if (!myName) {
-                listEl.innerHTML = `<p class="text-slate-400 text-center py-6">상단에서 내 이름을 먼저 등록해 주세요.</p>`;
-                return;
-            }
-            if (!isSupabaseConfigured()) {
-                listEl.innerHTML = `<p class="text-amber-300 text-center py-6">SUPABASE_URL과 SUPABASE_ANON_KEY를 먼저 설정해 주세요.</p>`;
-                return;
-            }
-
+            if (!myName) return (listEl.innerHTML = `<p class="text-slate-400 text-center py-6">상단에서 내 이름을 먼저 등록해 주세요.</p>`);
             listEl.innerHTML = `<p class="text-slate-400 text-center py-6">불러오는 중...</p>`;
             try {
                 const quotes = await fetchReceivedQuotes(myName);
                 document.getElementById("inbox-badge").textContent = String(quotes.length);
-
                 if (quotes.length === 0) {
-                    listEl.innerHTML = `<p class="text-slate-400 text-center py-6">"${myName}"님에게 도착한 명언이 아직 없습니다.</p>`;
+                    listEl.innerHTML = `<p class="text-slate-400 text-center py-6">"${myName}"님에게 도착한 명언이 없습니다.</p>`;
                     return;
                 }
-
                 listEl.innerHTML = quotes.map((q) => `
                     <div class="p-4 rounded-2xl bg-white/5 border border-white/10 space-y-1.5">
                         <div class="flex items-center justify-between text-xs text-amber-300">
@@ -928,14 +965,13 @@
                         ${q.message ? `<p class="text-xs text-emerald-300 pt-1">💬 "${q.message}"</p>` : ""}
                     </div>
                 `).join("");
-            } catch (err) {
-                console.error("받은 명언 조회 실패:", err);
+            } catch (_) {
                 listEl.innerHTML = `<p class="text-rose-300 text-center py-6">받은 명언을 불러오지 못했습니다.</p>`;
             }
         }
 
         /**
-         * 1. 12월 1일 ~ 25일 크리스마스 명언 및 작은 행운 데이터
+         * 1. 명언 데이터
          */
         const ADVENT_DATA = [
             { day: 1, icon: "🕯️", theme: "theme-crimson", quote: "크리스마스는 특정한 날짜가 아니라, 우리가 세상을 바라보는 따뜻한 마음의 상태입니다.", author: "메리 엘렌 체이스", wish: "12월의 첫날! 올해 나에게 가장 고마웠던 순간 하나를 떠올려 보세요." },
@@ -966,295 +1002,107 @@
         ];
 
         /**
-         * 2. Web Audio API 오르골 + sound.mp3 배경음 엔진
+         * 2. 오디오 엔진
          */
         class ChristmasAudioEngine {
             constructor() {
-                this.ctx = null;
-                this.masterGain = null;
-                this.compressor = null;
-                this.isPlayingBgm = false;
-                this.usingFallbackSynth = false;
-                this.bgmTimer = null;
-                this.noteIndex = 0;
-
+                this.ctx = null; this.masterGain = null; this.compressor = null;
+                this.isPlayingBgm = false; this.usingFallbackSynth = false; this.bgmTimer = null; this.noteIndex = 0;
                 this.bgmAudio = new Audio(BGM_AUDIO_URL);
-                this.bgmAudio.loop = true;
-                this.bgmAudio.preload = "auto";
-                this.bgmAudio.volume = 0.8;
-
+                this.bgmAudio.loop = true; this.bgmAudio.preload = "auto"; this.bgmAudio.volume = 0.8;
                 this.melody = [
-                    { f: 261.63, b: 130.81, d: 0.38 }, { f: 349.23, b: 174.61, d: 0.38 },
-                    { f: 349.23, b: 0,      d: 0.19 }, { f: 392.00, b: 0,      d: 0.19 },
-                    { f: 349.23, b: 0,      d: 0.19 }, { f: 329.63, b: 0,      d: 0.19 },
-                    { f: 293.66, b: 146.83, d: 0.38 }, { f: 293.66, b: 0,      d: 0.38 },
-                    { f: 293.66, b: 146.83, d: 0.38 }, { f: 392.00, b: 196.00, d: 0.38 },
-                    { f: 392.00, b: 0,      d: 0.19 }, { f: 440.00, b: 0,      d: 0.19 },
-                    { f: 392.00, b: 0,      d: 0.19 }, { f: 349.23, b: 0,      d: 0.19 },
-                    { f: 329.63, b: 130.81, d: 0.38 }, { f: 261.63, b: 0,      d: 0.38 },
-                    { f: 261.63, b: 130.81, d: 0.38 }, { f: 440.00, b: 220.00, d: 0.38 },
-                    { f: 440.00, b: 0,      d: 0.19 }, { f: 466.16, b: 0,      d: 0.19 },
-                    { f: 440.00, b: 0,      d: 0.19 }, { f: 392.00, b: 0,      d: 0.19 },
-                    { f: 349.23, b: 174.61, d: 0.38 }, { f: 293.66, b: 0,      d: 0.38 },
-                    { f: 261.63, b: 130.81, d: 0.19 }, { f: 261.63, b: 0,      d: 0.19 },
-                    { f: 293.66, b: 146.83, d: 0.38 }, { f: 392.00, b: 196.00, d: 0.38 },
-                    { f: 329.63, b: 130.81, d: 0.38 }, { f: 349.23, b: 174.61, d: 0.76 },
-                    { f: 0,      b: 0,      d: 0.35 }
+                    { f: 261.63, b: 130.81, d: 0.38 }, { f: 349.23, b: 174.61, d: 0.38 }, { f: 349.23, b: 0, d: 0.19 }, { f: 392.00, b: 0, d: 0.19 },
+                    { f: 349.23, b: 0, d: 0.19 }, { f: 329.63, b: 0, d: 0.19 }, { f: 293.66, b: 146.83, d: 0.38 }, { f: 293.66, b: 0, d: 0.38 },
+                    { f: 0, b: 0, d: 0.35 }
                 ];
             }
-
             ensureContext() {
                 if (!this.ctx) {
                     const AudioCtx = window.AudioContext || window.webkitAudioContext;
                     this.ctx = new AudioCtx();
                     this.compressor = this.ctx.createDynamicsCompressor();
-                    this.compressor.threshold.setValueAtTime(-16, this.ctx.currentTime);
-                    this.compressor.knee.setValueAtTime(20, this.ctx.currentTime);
-                    this.compressor.ratio.setValueAtTime(6, this.ctx.currentTime);
-                    this.compressor.attack.setValueAtTime(0.005, this.ctx.currentTime);
-                    this.compressor.release.setValueAtTime(0.2, this.ctx.currentTime);
                     this.masterGain = this.ctx.createGain();
-                    this.masterGain.gain.setValueAtTime(1.45, this.ctx.currentTime);
+                    this.masterGain.gain.setValueAtTime(1.4, this.ctx.currentTime);
                     this.compressor.connect(this.masterGain);
                     this.masterGain.connect(this.ctx.destination);
                 }
-                if (this.ctx.state === "suspended") {
-                    this.ctx.resume();
-                }
+                if (this.ctx.state === "suspended") this.ctx.resume();
             }
-
             playMusicBoxNote(freq, duration = 0.55, volume = 0.24) {
                 if (!freq || freq <= 0) return;
                 this.ensureContext();
                 const now = this.ctx.currentTime;
                 const osc = this.ctx.createOscillator();
-                const overtone = this.ctx.createOscillator();
-                const bellPing = this.ctx.createOscillator();
                 const gain = this.ctx.createGain();
-
                 osc.type = "triangle";
                 osc.frequency.setValueAtTime(freq, now);
-                overtone.type = "sine";
-                overtone.frequency.setValueAtTime(freq * 2, now);
-                bellPing.type = "sine";
-                bellPing.frequency.setValueAtTime(freq * 4, now);
-
-                const overtoneGain = this.ctx.createGain();
-                overtoneGain.gain.setValueAtTime(volume * 0.45, now);
-                overtoneGain.gain.exponentialRampToValueAtTime(0.0001, now + duration * 0.8);
-
-                const pingGain = this.ctx.createGain();
-                pingGain.gain.setValueAtTime(volume * 0.22, now);
-                pingGain.gain.exponentialRampToValueAtTime(0.0001, now + 0.09);
-
                 gain.gain.setValueAtTime(0.001, now);
                 gain.gain.linearRampToValueAtTime(volume, now + 0.012);
-                gain.gain.exponentialRampToValueAtTime(0.0001, now + duration * 1.8);
-
-                osc.connect(gain);
-                overtone.connect(overtoneGain);
-                overtoneGain.connect(gain);
-                bellPing.connect(pingGain);
-                pingGain.connect(gain);
-                gain.connect(this.compressor);
-
-                osc.start(now); overtone.start(now); bellPing.start(now);
-                osc.stop(now + duration * 1.9); overtone.stop(now + duration * 1.9); bellPing.stop(now + 0.12);
+                gain.gain.exponentialRampToValueAtTime(0.0001, now + duration * 1.6);
+                osc.connect(gain); gain.connect(this.compressor);
+                osc.start(now); osc.stop(now + duration * 1.7);
             }
-
             playBassNote(freq, duration = 0.8, volume = 0.14) {
                 if (!freq || freq <= 0) return;
                 this.ensureContext();
                 const now = this.ctx.currentTime;
                 const osc = this.ctx.createOscillator();
                 const gain = this.ctx.createGain();
-                osc.type = "sine";
-                osc.frequency.setValueAtTime(freq, now);
-                gain.gain.setValueAtTime(0.001, now);
-                gain.gain.linearRampToValueAtTime(volume, now + 0.03);
-                gain.gain.exponentialRampToValueAtTime(0.0001, now + duration * 1.6);
-                osc.connect(gain);
-                gain.connect(this.compressor);
-                osc.start(now);
-                osc.stop(now + duration * 1.7);
+                osc.type = "sine"; osc.frequency.setValueAtTime(freq, now);
+                gain.gain.setValueAtTime(volume, now);
+                gain.gain.exponentialRampToValueAtTime(0.0001, now + duration * 1.4);
+                osc.connect(gain); gain.connect(this.compressor);
+                osc.start(now); osc.stop(now + duration * 1.5);
             }
-
             playDoorOpenChime(isChristmasDay = false, comboCount = 1) {
-                this.ensureContext();
-                const now = this.ctx.currentTime;
-                const swooshOsc = this.ctx.createOscillator();
-                const swooshGain = this.ctx.createGain();
-                swooshOsc.type = "sine";
-                swooshOsc.frequency.setValueAtTime(220, now);
-                swooshOsc.frequency.exponentialRampToValueAtTime(520, now + 0.22);
-                swooshGain.gain.setValueAtTime(0.001, now);
-                swooshGain.gain.linearRampToValueAtTime(0.16, now + 0.06);
-                swooshGain.gain.exponentialRampToValueAtTime(0.0001, now + 0.25);
-                swooshOsc.connect(swooshGain);
-                swooshGain.connect(this.compressor);
-                swooshOsc.start(now);
-                swooshOsc.stop(now + 0.26);
-
                 const pitchBoost = Math.pow(1.059463, Math.min(comboCount - 1, 7));
-                const baseNotes = isChristmasDay
-                    ? [523.25, 659.25, 783.99, 1046.50, 1318.51, 1567.98]
-                    : [523.25, 659.25, 783.99, 1046.50];
-
-                baseNotes.forEach((freq, idx) => {
-                    setTimeout(() => {
-                        this.playMusicBoxNote(freq * pitchBoost, isChristmasDay ? 0.95 : 0.65, 0.26);
-                    }, 70 + idx * 75);
-                });
+                const notes = isChristmasDay ? [523.25, 659.25, 783.99, 1046.50, 1318.51] : [523.25, 659.25, 783.99, 1046.50];
+                notes.forEach((f, i) => setTimeout(() => this.playMusicBoxNote(f * pitchBoost, 0.65, 0.25), 70 + i * 75));
             }
-
-            playSleighBells() {
-                this.ensureContext();
-                const bellNotes = [1318.51, 1567.98, 1318.51, 1760.00, 1567.98, 2093.00];
-                bellNotes.forEach((freq, idx) => {
-                    setTimeout(() => {
-                        this.playMusicBoxNote(freq, 0.35, 0.25);
-                    }, idx * 65);
-                });
-            }
-
-            playLockedKnock() {
-                this.ensureContext();
-                const now = this.ctx.currentTime;
-                [0, 0.11].forEach((offset, i) => {
-                    const osc = this.ctx.createOscillator();
-                    const gain = this.ctx.createGain();
-                    osc.type = "sine";
-                    osc.frequency.setValueAtTime(i === 0 ? 190 : 155, now + offset);
-                    osc.frequency.exponentialRampToValueAtTime(70, now + offset + 0.08);
-                    gain.gain.setValueAtTime(0.28, now + offset);
-                    gain.gain.exponentialRampToValueAtTime(0.001, now + offset + 0.09);
-                    osc.connect(gain);
-                    gain.connect(this.compressor);
-                    osc.start(now + offset);
-                    osc.stop(now + offset + 0.1);
-                });
-            }
-
-            playWishHangSound() {
-                this.ensureContext();
-                [523.25, 659.25, 783.99, 1046.5, 1318.5].forEach((freq, i) => {
-                    setTimeout(() => this.playMusicBoxNote(freq, 0.55, 0.22), i * 65);
-                });
-            }
-
-            playOrnamentSparkle() {
-                this.ensureContext();
-                [880, 1174.66, 1567.98].forEach((freq, i) => {
-                    setTimeout(() => this.playMusicBoxNote(freq, 0.35, 0.18), i * 50);
-                });
-            }
-
-            async toggleBgm() {
-                if (this.isPlayingBgm) {
-                    this.stopBgm();
-                    return false;
-                }
-                return await this.startBgm();
-            }
-
+            playSleighBells() { [1318.51, 1567.98, 1760, 2093].forEach((f, i) => setTimeout(() => this.playMusicBoxNote(f, 0.35, 0.24), i * 65)); }
+            playLockedKnock() { [0, 110].forEach((d) => setTimeout(() => this.playMusicBoxNote(165, 0.12, 0.22), d)); }
+            playWishHangSound() { [523.25, 659.25, 783.99, 1046.5, 1318.5].forEach((f, i) => setTimeout(() => this.playMusicBoxNote(f, 0.55, 0.22), i * 65)); }
+            playOrnamentSparkle() { [880, 1174.66, 1567.98].forEach((f, i) => setTimeout(() => this.playMusicBoxNote(f, 0.35, 0.18), i * 50)); }
+            playLetterSendSound() { [659.25, 880, 1174.66].forEach((f, i) => setTimeout(() => this.playMusicBoxNote(f, 0.45, 0.2), i * 80)); }
+            async toggleBgm() { return this.isPlayingBgm ? (this.stopBgm(), false) : await this.startBgm(); }
             async startBgm() {
-                this.stopSynthBgm();
-                this.usingFallbackSynth = false;
-                this.isPlayingBgm = true;
-
-                try {
-                    await this.bgmAudio.play();
-                    return true;
-                } catch (err) {
-                    console.warn("sound.mp3 재생 실패, 오르골 fallback으로 전환:", err);
-                    this.usingFallbackSynth = true;
-                    this.startSynthBgm();
-                    showToast("sound.mp3를 찾지 못해 기본 오르골로 재생합니다.", "🎵");
-                    return true;
-                }
+                this.stopSynthBgm(); this.usingFallbackSynth = false; this.isPlayingBgm = true;
+                try { await this.bgmAudio.play(); return true; }
+                catch (_) { this.usingFallbackSynth = true; this.startSynthBgm(); showToast("sound.mp3를 찾지 못해 기본 오르골로 재생합니다.", "🎵"); return true; }
             }
-
-            startSynthBgm() {
-                this.ensureContext();
-                this.noteIndex = 0;
-                this.scheduleNextBgmNote();
-            }
-
-            stopSynthBgm() {
-                if (this.bgmTimer) {
-                    clearTimeout(this.bgmTimer);
-                    this.bgmTimer = null;
-                }
-            }
-
-            stopBgm() {
-                this.isPlayingBgm = false;
-                this.usingFallbackSynth = false;
-                this.stopSynthBgm();
-                this.bgmAudio.pause();
-            }
-
+            startSynthBgm() { this.ensureContext(); this.noteIndex = 0; this.scheduleNextBgmNote(); }
+            stopSynthBgm() { if (this.bgmTimer) clearTimeout(this.bgmTimer); }
+            stopBgm() { this.isPlayingBgm = false; this.usingFallbackSynth = false; this.stopSynthBgm(); this.bgmAudio.pause(); }
             scheduleNextBgmNote() {
                 if (!this.isPlayingBgm || !this.usingFallbackSynth) return;
                 const note = this.melody[this.noteIndex];
-                this.playMusicBoxNote(note.f, note.d * 1.35, 0.23);
-                if (note.b) {
-                    this.playBassNote(note.b, note.d * 2.2, 0.14);
-                }
+                this.playMusicBoxNote(note.f, note.d * 1.35, 0.22);
+                if (note.b) this.playBassNote(note.b, note.d * 2.0, 0.13);
                 this.noteIndex = (this.noteIndex + 1) % this.melody.length;
-                this.bgmTimer = setTimeout(() => {
-                    this.scheduleNextBgmNote();
-                }, note.d * 1000);
+                this.bgmTimer = setTimeout(() => this.scheduleNextBgmNote(), note.d * 1000);
             }
         }
-
         const audioEngine = new ChristmasAudioEngine();
 
         /**
-         * 3. 상태 관리 및 로컬 스토리지
+         * 3. 캘린더 상태 & 렌더링
          */
         const STORAGE_KEY = "christmas_advent_opened_v1";
-        let openedDays = new Set();
-        let testMode = false;
-        let currentModalItem = null;
-        let openCombo = 0;
-        let lastOpenTimestamp = 0;
+        let openedDays = new Set(), testMode = false, currentModalItem = null, openCombo = 0, lastOpenTimestamp = 0;
 
         function loadState() {
             try {
-                const saved = localStorage.getItem(STORAGE_KEY);
-                if (saved) {
-                    const parsed = JSON.parse(saved);
-                    if (Array.isArray(parsed)) {
-                        openedDays = new Set(parsed);
-                    }
-                }
-            } catch (e) {
-                console.warn("저장된 상태를 불러오지 못했습니다.", e);
-            }
+                const parsed = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
+                if (Array.isArray(parsed)) openedDays = new Set(parsed);
+            } catch (_) {}
         }
-
-        function saveState() {
-            try {
-                localStorage.setItem(STORAGE_KEY, JSON.stringify([...openedDays]));
-            } catch (e) {
-                console.warn("상태를 저장하지 못했습니다.", e);
-            }
-        }
-
+        function saveState() { localStorage.setItem(STORAGE_KEY, JSON.stringify([...openedDays])); }
         function isDayLocked(day) {
             if (testMode) return false;
             const now = new Date();
-            const month = now.getMonth() + 1;
-            const date = now.getDate();
-            if (month < 12) return true;
-            if (month === 12 && date < day) return true;
-            return false;
+            return now.getMonth() + 1 < 12 || (now.getMonth() + 1 === 12 && now.getDate() < day);
         }
 
-        /**
-         * 4. UI 렌더링 및 문 열림 상호작용
-         */
         const calendarGrid = document.getElementById("calendar-grid");
         const progressText = document.getElementById("progress-text");
         const quoteModal = document.getElementById("quote-modal");
@@ -1263,249 +1111,100 @@
         function updateDdayBadge() {
             const badge = document.getElementById("dday-badge");
             const now = new Date();
-            const currentYear = now.getFullYear();
-            const xmas = new Date(currentYear, 11, 25);
-            const todayMidnight = new Date(currentYear, now.getMonth(), now.getDate());
-            const diffDays = Math.round((xmas - todayMidnight) / (1000 * 60 * 60 * 24));
-
-            if (diffDays > 0) badge.textContent = `크리스마스까지 D-${diffDays} ✨`;
-            else if (diffDays === 0) badge.textContent = `🎉 오늘은 행복한 크리스마스 D-Day!`;
-            else badge.textContent = `🎄 따뜻한 연말과 크리스마스 시즌`;
+            const diffDays = Math.round((new Date(now.getFullYear(), 11, 25) - new Date(now.getFullYear(), now.getMonth(), now.getDate())) / 86400000);
+            badge.textContent = diffDays > 0 ? `크리스마스까지 D-${diffDays} ✨` : diffDays === 0 ? "🎉 오늘은 행복한 크리스마스 D-Day!" : "🎄 따뜻한 연말과 크리스마스 시즌";
         }
-
         function renderFairyLights() {
             const container = document.getElementById("fairy-lights");
             const count = window.innerWidth < 640 ? 14 : 26;
-            container.innerHTML = "";
-            for (let i = 0; i < count; i++) {
-                const bulb = document.createElement("div");
-                bulb.className = "bulb";
-                container.appendChild(bulb);
-            }
+            container.innerHTML = Array.from({ length: count }, () => `<div class="bulb"></div>`).join("");
         }
-
         function renderCalendar() {
             calendarGrid.innerHTML = "";
-
             ADVENT_DATA.forEach((item) => {
-                const isOpened = openedDays.has(item.day);
-                const locked = isDayLocked(item.day);
-                const isSpecial25 = item.day === 25;
-
-                const container = document.createElement("div");
-                container.className = "door-container";
-
+                const isOpened = openedDays.has(item.day), locked = isDayLocked(item.day);
+                const container = document.createElement("div"); container.className = "door-container";
                 const card = document.createElement("div");
                 card.className = `door-card ${isOpened ? "is-opened" : ""} ${locked ? "is-locked opacity-85" : ""}`;
-                card.setAttribute("role", "button");
-                card.setAttribute("tabindex", "0");
-
-                const interior = document.createElement("div");
-                interior.className = "door-interior";
-                interior.innerHTML = `
-                    <div class="door-glow"></div>
-                    <span class="relative z-10 text-[10px] sm:text-xs font-bold text-amber-800 bg-amber-300/70 px-2 py-0.5 rounded-full mb-1">
-                        12월 ${item.day}일
-                    </span>
-                    <span class="relative z-10 text-2xl sm:text-3xl my-0.5 drop-shadow-sm">${item.icon}</span>
-                    <p class="relative z-10 font-serif-kr text-[11px] sm:text-xs font-bold text-amber-950 line-clamp-2 text-center leading-snug px-1">
-                        "${item.quote}"
-                    </p>
-                    <span class="relative z-10 text-[10px] text-amber-700 mt-1 font-semibold">다시 보기 ↗</span>
-                `;
-
-                const leaf = document.createElement("div");
-                leaf.className = "door-leaf";
-
-                const leafFront = document.createElement("div");
-                leafFront.className = `leaf-front ${item.theme}`;
-                leafFront.innerHTML = `
-                    <div class="absolute top-2.5 right-2.5 text-xs sm:text-sm opacity-85">
-                        ${locked ? "🔒" : isSpecial25 ? "⭐" : "✨"}
+                card.innerHTML = `
+                    <div class="door-interior">
+                        <div class="door-glow"></div>
+                        <span class="relative z-10 text-[10px] sm:text-xs font-bold text-amber-800 bg-amber-300/70 px-2 py-0.5 rounded-full mb-1">12월 ${item.day}일</span>
+                        <span class="relative z-10 text-2xl sm:text-3xl my-0.5">${item.icon}</span>
+                        <p class="relative z-10 font-serif-kr text-[11px] sm:text-xs font-bold text-amber-950 line-clamp-2 text-center">"${item.quote}"</p>
+                        <span class="relative z-10 text-[10px] text-amber-700 mt-1 font-semibold">다시 보기 ↗</span>
                     </div>
-                    <div class="door-knob" aria-hidden="true"></div>
-                    <span class="text-2xl sm:text-3xl mb-1 drop-shadow">${item.icon}</span>
-                    <span class="font-christmas text-3xl sm:text-4xl font-bold text-amber-100 drop-shadow-[0_2px_4px_rgba(0,0,0,0.6)]">
-                        ${item.day}
-                    </span>
-                    <span class="text-[11px] sm:text-xs text-amber-200/80 mt-0.5 font-medium">
-                        12월 ${item.day}일
-                    </span>
+                    <div class="door-leaf">
+                        <div class="leaf-front ${item.theme}">
+                            <div class="absolute top-2.5 right-2.5 text-xs sm:text-sm">${locked ? "🔒" : item.day === 25 ? "⭐" : "✨"}</div>
+                            <div class="door-knob"></div>
+                            <span class="text-2xl sm:text-3xl mb-1">${item.icon}</span>
+                            <span class="font-christmas text-3xl sm:text-4xl font-bold text-amber-100">${item.day}</span>
+                            <span class="text-[11px] sm:text-xs text-amber-200/80 mt-0.5">12월 ${item.day}일</span>
+                        </div>
+                        <div class="leaf-back"><span class="text-amber-300/40 text-xl">❄️</span></div>
+                    </div>
                 `;
-
-                const leafBack = document.createElement("div");
-                leafBack.className = "leaf-back";
-                leafBack.innerHTML = `<span class="text-amber-300/40 text-xl">❄️</span>`;
-
-                leaf.appendChild(leafFront);
-                leaf.appendChild(leafBack);
-                card.appendChild(interior);
-                card.appendChild(leaf);
-                container.appendChild(card);
-
-                const handleInteract = () => {
+                card.addEventListener("click", () => {
                     if (isDayLocked(item.day)) {
                         audioEngine.playLockedKnock();
-                        card.classList.remove("shake-anim");
-                        void card.offsetWidth;
-                        card.classList.add("shake-anim");
-                        showToast(`12월 ${item.day}일에 열 수 있어요!`, "🔒");
-                        return;
+                        card.classList.remove("shake-anim"); void card.offsetWidth; card.classList.add("shake-anim");
+                        return showToast(`12월 ${item.day}일에 열 수 있어요!`, "🔒");
                     }
-
                     const rect = card.getBoundingClientRect();
-                    const burstX = rect.left + rect.width / 2;
-                    const burstY = rect.top + rect.height / 2;
-
                     const firstTimeOpen = !openedDays.has(item.day);
                     if (firstTimeOpen) {
                         const now = Date.now();
                         openCombo = now - lastOpenTimestamp < 4500 ? openCombo + 1 : 1;
                         lastOpenTimestamp = now;
-
-                        openedDays.add(item.day);
-                        saveState();
-
-                        card.classList.add("is-opened");
-                        card.classList.remove("pop-anim");
-                        void card.offsetWidth;
-                        card.classList.add("pop-anim");
-
+                        openedDays.add(item.day); saveState();
+                        card.classList.add("is-opened"); card.classList.add("pop-anim");
                         updateProgress();
                         audioEngine.playDoorOpenChime(item.day === 25, openCombo);
-                        spawnCardSparkles(burstX, burstY, item.day === 25 ? 45 : 22);
-
-                        if (openedDays.size === 25 || item.day === 25) {
-                            launchCelebrationConfetti();
-                        }
+                        spawnCardSparkles(rect.left + rect.width / 2, rect.top + rect.height / 2, item.day === 25 ? 45 : 22);
+                        if (openedDays.size === 25 || item.day === 25) launchCelebrationConfetti();
                     } else {
                         audioEngine.playMusicBoxNote(659.25, 0.4, 0.2);
-                        spawnCardSparkles(burstX, burstY, 12);
                     }
-
-                    setTimeout(() => {
-                        openQuoteModal(item);
-                    }, firstTimeOpen ? 560 : 120);
-                };
-
-                card.addEventListener("click", handleInteract);
-                card.addEventListener("keydown", (e) => {
-                    if (e.key === "Enter" || e.key === " ") {
-                        e.preventDefault();
-                        handleInteract();
-                    }
+                    setTimeout(() => openQuoteModal(item), firstTimeOpen ? 560 : 120);
                 });
-
+                container.appendChild(card);
                 calendarGrid.appendChild(container);
             });
-
             updateProgress();
         }
-
-        function updateProgress() {
-            progressText.textContent = `${openedDays.size} / 25일`;
-        }
+        function updateProgress() { progressText.textContent = `${openedDays.size} / 25일`; }
 
         /**
-         * 5. 깜짝 산타 썰매 비행 이벤트
+         * 4. 소원 트리 + 눈사람 + 자동 페이지네이션
          */
-        const santaSleigh = document.getElementById("santa-sleigh");
-        const SANTA_MESSAGES = [
-            "🎅 호호호! 착한 일을 한 당신에게 행운의 별가루를 뿌려줄게요!",
-            "🦌 루돌프의 빨간 코가 당신의 겨울밤을 환하게 비춰줄 거예요!",
-            "🎁 산타의 비밀 선물: 오늘 하루 웃는 일이 세 번 이상 생길 거예요!",
-            "✨ 메리 크리스마스! 올겨울 가장 따뜻한 기적이 당신을 찾아갑니다!"
-        ];
+        const ORNAMENTS_PER_PAGE = 18;
+        const SNOWMEN_PER_PAGE = 6;
 
-        function triggerSantaFlight() {
-            santaSleigh.classList.remove("santa-flying");
-            void santaSleigh.offsetWidth;
-            santaSleigh.style.top = `${10 + Math.random() * 25}%`;
-            santaSleigh.classList.add("santa-flying");
-        }
-
-        santaSleigh.addEventListener("click", (e) => {
-            audioEngine.playSleighBells();
-            spawnCardSparkles(e.clientX, e.clientY, 35);
-            const randomMsg = SANTA_MESSAGES[Math.floor(Math.random() * SANTA_MESSAGES.length)];
-            showToast(randomMsg, "🎅");
-        });
-
-        setTimeout(() => {
-            triggerSantaFlight();
-            setInterval(triggerSantaFlight, 26000);
-        }, 4000);
-
-        /**
-         * 6. 모달 및 토스트 알림 제어
-         */
-        function openQuoteModal(item) {
-            currentModalItem = item;
-            document.getElementById("modal-icon").textContent = item.icon;
-            document.getElementById("modal-date-title").textContent =
-                item.day === 25 ? `🎄 12월 25일 크리스마스의 특별한 선물 🎄` : `12월 ${item.day}일의 선물`;
-            document.getElementById("modal-quote-text").textContent = item.quote;
-            document.getElementById("modal-quote-author").textContent = `- ${item.author} -`;
-            document.getElementById("modal-wish-text").textContent = item.wish;
-            renderRecipientSelect();
-            quoteModal.classList.remove("modal-hidden");
-        }
-
-        function closeQuoteModal() {
-            quoteModal.classList.add("modal-hidden");
-        }
-
-        let toastTimeout = null;
-        function showToast(message, icon = "✨") {
-            const toast = document.getElementById("toast");
-            document.getElementById("toast-msg").textContent = message;
-            document.getElementById("toast-icon").textContent = icon;
-            toast.classList.remove("translate-y-20", "opacity-0");
-            if (toastTimeout) clearTimeout(toastTimeout);
-            toastTimeout = setTimeout(() => {
-                toast.classList.add("translate-y-20", "opacity-0");
-            }, 3200);
-        }
-
-        function copyCurrentQuote() {
-            if (!currentModalItem) return;
-            const textToCopy = `[12월 ${currentModalItem.day}일의 크리스마스 명언]\n"${currentModalItem.quote}"\n- ${currentModalItem.author}`;
-            navigator.clipboard?.writeText(textToCopy).then(
-                () => showToast("따뜻한 명언이 클립보드에 복사되었어요!", "📋"),
-                () => showToast("복사에 실패했습니다.", "⚠️")
-            );
-        }
-
-        /**
-         * 7. 내년의 소원 트리 로직 + 탭 전환 + 연타 방지
-         */
-        let isSubmittingWish = false;
+        let currentTreePage = 0;
         let wishItems = [];
         let wishPublicDay = false;
+        let snowmanItems = [];
+        let selectedSnowman = null;
+        let isSubmittingWish = false;
+        let isSubmittingSnowman = false;
+        let isSendingLetter = false;
 
         const ORNAMENT_SLOTS = [
-            [50, 14], [43, 22], [57, 22], [36, 31], [50, 30], [64, 31],
-            [29, 41], [43, 40], [57, 40], [71, 41], [23, 52], [36, 51],
-            [50, 52], [64, 51], [77, 52], [17, 63], [30, 62], [43, 64],
-            [57, 64], [70, 62], [83, 63], [22, 74], [36, 75], [50, 74],
-            [64, 75], [78, 74], [30, 84], [45, 85], [58, 85], [72, 84]
+            [50, 14], [42, 23], [58, 23], [35, 33], [50, 32], [65, 33],
+            [28, 44], [43, 43], [57, 43], [72, 44], [22, 56], [37, 55],
+            [50, 56], [63, 55], [78, 56], [26, 70], [50, 71], [74, 70]
         ];
 
         function switchMainTab(target) {
             const isCalendar = target === "calendar";
             document.getElementById("view-calendar").classList.toggle("hidden", !isCalendar);
             document.getElementById("view-wish-tree").classList.toggle("hidden", isCalendar);
-
-            const calBtn = document.getElementById("tab-calendar-btn");
-            const treeBtn = document.getElementById("tab-wish-tree-btn");
-            calBtn.classList.toggle("tab-btn-active", isCalendar);
-            calBtn.classList.toggle("tab-btn-inactive", !isCalendar);
-            treeBtn.classList.toggle("tab-btn-active", !isCalendar);
-            treeBtn.classList.toggle("tab-btn-inactive", isCalendar);
-
+            document.getElementById("tab-calendar-btn").className = `inline-flex items-center gap-2 px-5 py-2.5 rounded-2xl border text-sm sm:text-base font-bold transition active:scale-95 ${isCalendar ? "tab-btn-active" : "tab-btn-inactive"}`;
+            document.getElementById("tab-wish-tree-btn").className = `inline-flex items-center gap-2 px-5 py-2.5 rounded-2xl border text-sm sm:text-base font-bold transition active:scale-95 ${!isCalendar ? "tab-btn-active" : "tab-btn-inactive"}`;
             if (!isCalendar) {
                 audioEngine.playOrnamentSparkle();
-                loadWishTree();
+                loadWishTreeAndSnowmen();
             }
         }
 
@@ -1514,78 +1213,110 @@
             return kst.getMonth() + 1 === 12 && kst.getDate() >= 25;
         }
 
-        async function loadWishTree() {
+        async function loadWishTreeAndSnowmen() {
             const lockBadge = document.getElementById("wish-lock-badge");
             wishPublicDay = isDec25KST();
-                
-            if (!isSupabaseConfigured()) {
-                lockBadge.textContent = "Supabase 설정 필요";
-                return;
-            }
-        
+            if (!isSupabaseConfigured()) return (lockBadge.textContent = "Supabase 설정 필요");
+
             try {
-                const res = await sbFetch("/rpc/get_wish_tree_ornaments", {
-                    method: "POST",
-                    body: JSON.stringify({
-                        p_nickname: getMyNickname()
-                    })
-                });
-                wishPublicDay = Boolean(res?.is_public_day);
-                wishItems = Array.isArray(res?.items) ? res.items : [];
-            
+                const [wishRes, snowRes] = await Promise.all([
+                    sbFetch("/rpc/get_wish_tree_ornaments", { method: "POST", body: JSON.stringify({ p_nickname: getMyNickname() }) }),
+                    sbFetch("/rpc/get_snowmen_list", { method: "POST", body: "{}" })
+                ]);
+                wishPublicDay = Boolean(wishRes?.is_public_day);
+                wishItems = Array.isArray(wishRes?.items) ? wishRes.items : [];
+                snowmanItems = Array.isArray(snowRes?.items) ? snowRes.items : [];
+
                 lockBadge.textContent = wishPublicDay
                     ? "🎉 12월 25일 공개 중! 모두의 소원 열림"
                     : "🔒 12월 25일 공개 예정 (오너먼트는 모두 보이지만, 내용은 본인 것만 열림)";
-                renderWishTree();
+                renderTreePage();
             } catch (err) {
-                console.error("소원 트리 조회 실패:", err);
+                console.error("트리/눈사람 조회 실패:", err);
                 showToast("소원 트리를 불러오지 못했습니다.", "⚠️");
             }
         }
 
-        function renderWishTree() {
-            const layer = document.getElementById("wish-ornaments-layer");
-            const countLabel = document.getElementById("wish-count-label");
-            const tabCount = document.getElementById("tab-wish-count");
-            countLabel.textContent = `${wishItems.length}개`;
-            tabCount.textContent = String(wishItems.length);
-            layer.innerHTML = "";
+        function getTotalTreePages() {
+            const pWish = Math.ceil(wishItems.length / ORNAMENTS_PER_PAGE);
+            const pSnow = Math.ceil(snowmanItems.length / SNOWMEN_PER_PAGE);
+            return Math.max(1, pWish, pSnow);
+        }
 
+        function renderSnowmanSvg(item, isPreview = false) {
+            const scarfClass = ["crimson", "emerald", "gold", "sky", "plum"].includes(item.scarf) ? `scarf-${item.scarf}` : "scarf-crimson";
+            const scale = Number(item.scale || 1);
+            const hatHtml = item.hat && item.hat !== "none"
+                ? `<div class="text-xl leading-none -mb-2 z-10">${item.hat}</div>` : "";
+            return `
+                <div class="flex flex-col items-center" style="transform: scale(${scale}); transform-origin: bottom center;">
+                    <div class="mb-1 px-2 py-0.5 rounded-full bg-slate-950/85 border border-sky-200/40 text-[11px] font-bold text-sky-100 whitespace-nowrap max-w-[96px] truncate shadow">
+                        ${item.nickname}
+                    </div>
+                    ${hatHtml}
+                    <div class="relative w-11 h-11 rounded-full bg-gradient-to-b from-white to-slate-200 shadow-md flex items-center justify-center">
+                        <span class="text-[10px] tracking-widest text-slate-900 font-bold -mt-1">• •</span>
+                        <span class="text-xs absolute right-0.5 top-5">${item.accessory || "🥕"}</span>
+                    </div>
+                    <div class="w-12 h-2.5 -mt-1.5 rounded-full ${scarfClass} border border-white/40 z-10"></div>
+                    <div class="relative w-16 h-16 -mt-1 rounded-full bg-gradient-to-b from-slate-50 to-slate-300 shadow-xl flex flex-col items-center justify-center gap-1.5">
+                        <span class="w-1.5 h-1.5 rounded-full bg-slate-800"></span>
+                        <span class="w-1.5 h-1.5 rounded-full bg-slate-800"></span>
+                    </div>
+                    ${!isPreview ? `<span class="mt-1 text-[10px] text-amber-200/85">✉️ 편지</span>` : ""}
+                </div>
+            `;
+        }
+
+        function updateSnowmanPreview() {
+            const previewItem = {
+                nickname: (document.getElementById("snowman-nickname-input").value || getMyNickname() || "내 눈사람").trim(),
+                hat: document.getElementById("snowman-hat-select").value,
+                scarf: document.getElementById("snowman-scarf-select").value,
+                accessory: document.getElementById("snowman-acc-select").value,
+                scale: Number(document.getElementById("snowman-scale-input").value || 1)
+            };
+            document.getElementById("snowman-scale-label").textContent = `${Math.round(previewItem.scale * 100)}%`;
+            document.getElementById("snowman-preview-mount").innerHTML = renderSnowmanSvg(previewItem, true);
+        }
+
+        function renderTreePage() {
+            const totalPages = getTotalTreePages();
+            if (currentTreePage >= totalPages) currentTreePage = totalPages - 1;
+            if (currentTreePage < 0) currentTreePage = 0;
+
+            document.getElementById("tree-page-label").textContent = `${currentTreePage + 1}번째 트리 / 총 ${totalPages}개`;
+            document.getElementById("tree-prev-page-btn").disabled = currentTreePage === 0;
+            document.getElementById("tree-next-page-btn").disabled = currentTreePage >= totalPages - 1;
+            document.getElementById("tab-wish-count").textContent = String(wishItems.length);
+
+            // 오너먼트 페이지 슬라이스
+            const pageWishes = wishItems.slice(currentTreePage * ORNAMENTS_PER_PAGE, (currentTreePage + 1) * ORNAMENTS_PER_PAGE);
+            document.getElementById("wish-count-label").textContent = `${pageWishes.length}개 (전체 ${wishItems.length}개)`;
+
+            const layer = document.getElementById("wish-ornaments-layer");
+            layer.innerHTML = "";
             const myName = getMyNickname();
 
-            wishItems.forEach((item, idx) => {
+            pageWishes.forEach((item, idx) => {
                 const [leftPct, topPct] = ORNAMENT_SLOTS[idx % ORNAMENT_SLOTS.length];
-                const jitterX = ((idx * 17) % 5) - 2;
-                const jitterY = ((idx * 13) % 5) - 2;
-
                 const btn = document.createElement("button");
                 btn.type = "button";
-                btn.className = "ornament-ball absolute -translate-x-1/2 -translate-y-1/2 flex flex-col items-center group cursor-pointer";
-                btn.style.left = `${leftPct + jitterX}%`;
-                btn.style.top = `${topPct + jitterY}%`;
-
+                btn.className = "ornament-ball absolute -translate-x-1/2 -translate-y-1/2 flex flex-col items-center cursor-pointer";
+                btn.style.left = `${leftPct}%`;
+                btn.style.top = `${topPct}%`;
                 const canReadWish = wishPublicDay || (myName && item.nickname === myName);
-                const ballClass = ["crimson", "gold", "emerald", "sky", "plum"].includes(item.color)
-                    ? `ornament-${item.color}`
-                    : "ornament-crimson";
-
+                const ballClass = ["crimson", "gold", "emerald", "sky", "plum"].includes(item.color) ? `ornament-${item.color}` : "ornament-crimson";
                 btn.innerHTML = `
-                    <span class="w-11 h-11 sm:w-12 sm:h-12 rounded-full ${ballClass} border-2 border-amber-200/80 shadow-xl flex items-center justify-center text-lg sm:text-xl">
-                        ${item.icon || "🔮"}
-                    </span>
-                    <span class="mt-1 px-2 py-0.5 rounded-md bg-slate-950/85 border border-amber-200/35 text-[11px] font-bold text-amber-100 whitespace-nowrap max-w-[92px] truncate shadow">
-                        ${item.nickname}
-                    </span>
+                    <span class="w-11 h-11 rounded-full ${ballClass} border-2 border-amber-200/80 shadow-xl flex items-center justify-center text-lg">${item.icon || "🔮"}</span>
+                    <span class="mt-1 px-2 py-0.5 rounded-md bg-slate-950/85 border border-amber-200/35 text-[11px] font-bold text-amber-100 whitespace-nowrap max-w-[92px] truncate">${item.nickname}</span>
                 `;
-
                 btn.addEventListener("click", (e) => {
                     const rect = btn.getBoundingClientRect();
                     spawnCardSparkles(rect.left + rect.width / 2, rect.top + rect.height / 2, 18);
-
                     if (!canReadWish) {
                         audioEngine.playLockedKnock();
-                        showToast(`${item.nickname}님의 소원은 12월 25일에 공개됩니다!`, "🔒");
-                        return;
+                        return showToast(`${item.nickname}님의 소원은 12월 25일에 공개됩니다!`, "🔒");
                     }
                     audioEngine.playOrnamentSparkle();
                     document.getElementById("wish-detail-icon").textContent = item.icon || "🔮";
@@ -1594,291 +1325,333 @@
                     document.getElementById("wish-detail-modal").classList.remove("modal-hidden");
                     e.stopPropagation();
                 });
-
                 layer.appendChild(btn);
+            });
+
+            // 눈사람 페이지 슬라이스 (좌 3개 / 우 3개)
+            const pageSnowmen = snowmanItems.slice(currentTreePage * SNOWMEN_PER_PAGE, (currentTreePage + 1) * SNOWMEN_PER_PAGE);
+            document.getElementById("snowman-count-label").textContent = `${pageSnowmen.length}개 (전체 ${snowmanItems.length}개)`;
+
+            const leftZone = document.getElementById("snowman-left-zone");
+            const rightZone = document.getElementById("snowman-right-zone");
+            leftZone.innerHTML = "";
+            rightZone.innerHTML = "";
+
+            pageSnowmen.forEach((sm, idx) => {
+                const el = document.createElement("button");
+                el.type = "button";
+                el.className = "snowman-wrap flex flex-col items-center";
+                el.innerHTML = renderSnowmanSvg(sm, false);
+                el.addEventListener("click", () => openSnowmanLetterModal(sm));
+                if (idx < 3) leftZone.appendChild(el);
+                else rightZone.appendChild(el);
             });
         }
 
+        function openSnowmanLetterModal(snowman) {
+            selectedSnowman = snowman;
+            audioEngine.playOrnamentSparkle();
+            document.getElementById("letter-modal-title").textContent = `${snowman.nickname}님의 눈사람에게 편지`;
+            document.getElementById("letter-sender-input").value = getMyNickname();
+            document.getElementById("letter-text-input").value = "";
+            document.getElementById("snowman-letters-inbox").classList.add("hidden");
+            document.getElementById("snowman-letters-list").innerHTML = "";
+            document.getElementById("snowman-letter-modal").classList.remove("modal-hidden");
+        }
+
         /**
-         * 8. 컨트롤 버튼 및 이벤트 바인딩
+         * 5. 이벤트 바인딩
          */
         document.getElementById("tab-calendar-btn").addEventListener("click", () => switchMainTab("calendar"));
         document.getElementById("tab-wish-tree-btn").addEventListener("click", () => switchMainTab("wish-tree"));
+        document.getElementById("tree-prev-page-btn").addEventListener("click", () => { currentTreePage--; renderTreePage(); });
+        document.getElementById("tree-next-page-btn").addEventListener("click", () => { currentTreePage++; renderTreePage(); });
 
         document.getElementById("open-wish-modal-btn").addEventListener("click", () => {
             document.getElementById("wish-nickname-input").value = getMyNickname();
             document.getElementById("wish-modal").classList.remove("modal-hidden");
         });
-        document.getElementById("wish-modal-close").addEventListener("click", () => {
-            document.getElementById("wish-modal").classList.add("modal-hidden");
-        });
-        document.getElementById("wish-modal").addEventListener("click", (e) => {
-            if (e.target === e.currentTarget) e.currentTarget.classList.add("modal-hidden");
-        });
-        document.getElementById("wish-detail-close").addEventListener("click", () => {
-            document.getElementById("wish-detail-modal").classList.add("modal-hidden");
-        });
-        document.getElementById("wish-detail-modal").addEventListener("click", (e) => {
-            if (e.target === e.currentTarget) e.currentTarget.classList.add("modal-hidden");
-        });
-        
+        document.getElementById("wish-modal-close").addEventListener("click", () => document.getElementById("wish-modal").classList.add("modal-hidden"));
+        document.getElementById("wish-detail-close").addEventListener("click", () => document.getElementById("wish-detail-modal").classList.add("modal-hidden"));
+
         document.getElementById("submit-wish-btn").addEventListener("click", async () => {
             if (isSubmittingWish) return;
-
-            const submitBtn = document.getElementById("submit-wish-btn");
+            const btn = document.getElementById("submit-wish-btn");
             const nick = (document.getElementById("wish-nickname-input").value || getMyNickname()).trim();
             const wish = document.getElementById("wish-text-input").value.trim();
             const color = document.getElementById("wish-color-select").value;
             const icon = document.getElementById("wish-icon-select").value;
-
-            if (!nick) return showToast("오너먼트에 적힐 이름을 입력해 주세요.", "⚠️");
+            if (!nick) return showToast("이름을 입력해 주세요.", "⚠️");
             if (wish.length < 2) return showToast("소원을 2자 이상 입력해 주세요.", "⚠️");
 
-            isSubmittingWish = true;
-            submitBtn.disabled = true;
-            submitBtn.classList.add("opacity-60", "cursor-not-allowed");
-            const prevText = submitBtn.textContent;
-            submitBtn.textContent = "오너먼트 다는 중...";
-
+            isSubmittingWish = true; btn.disabled = true; const prev = btn.textContent; btn.textContent = "오너먼트 다는 중...";
             try {
                 const res = await sbFetch("/rpc/insert_wish_ornament", {
-                    method: "POST",
-                    body: JSON.stringify({ p_nickname: nick, p_wish: wish, p_color: color, p_icon: icon })
+                    method: "POST", body: JSON.stringify({ p_nickname: nick, p_wish: wish, p_color: color, p_icon: icon })
                 });
-                if (!res?.ok) {
-                    showToast("소원 등록에 실패했습니다.", "⚠️");
-                    return;
-                }
+                if (!res?.ok) return showToast("소원 등록에 실패했습니다.", "⚠️");
                 document.getElementById("wish-text-input").value = "";
                 document.getElementById("wish-modal").classList.add("modal-hidden");
-                audioEngine.playWishHangSound();
-                launchCelebrationConfetti();
-                showToast(`${nick}님의 소원 오너먼트가 트리에 걸렸어요!`, "🎄");
-                await loadWishTree();
+                audioEngine.playWishHangSound(); launchCelebrationConfetti();
+                await loadWishTreeAndSnowmen();
+                currentTreePage = Math.max(0, Math.ceil(wishItems.length / ORNAMENTS_PER_PAGE) - 1);
+                renderTreePage();
+                showToast(`${nick}님의 오너먼트가 트리에 걸렸어요!`, "🎄");
             } catch (err) {
-                console.error("소원 등록 오류:", err);
-                showToast("소원 저장 중 오류가 발생했습니다.", "⚠️");
+                console.error(err); showToast("소원 저장 중 오류가 발생했습니다.", "⚠️");
             } finally {
-                isSubmittingWish = false;
-                submitBtn.disabled = false;
-                submitBtn.classList.remove("opacity-60", "cursor-not-allowed");
-                submitBtn.textContent = prevText;
+                isSubmittingWish = false; btn.disabled = false; btn.textContent = prev;
             }
         });
 
-        document.getElementById("register-name-btn").addEventListener("click", () => {
-            registerNickname(document.getElementById("nickname-input").value);
+        // 눈사람 생성 모달
+        document.getElementById("open-snowman-modal-btn").addEventListener("click", () => {
+            document.getElementById("snowman-nickname-input").value = getMyNickname();
+            updateSnowmanPreview();
+            document.getElementById("snowman-create-modal").classList.remove("modal-hidden");
         });
-        document.getElementById("nickname-input").addEventListener("keydown", (e) => {
-            if (e.key === "Enter") {
-                e.preventDefault();
-                registerNickname(e.target.value);
+        document.getElementById("snowman-create-close").addEventListener("click", () => document.getElementById("snowman-create-modal").classList.add("modal-hidden"));
+        ["snowman-nickname-input", "snowman-hat-select", "snowman-scarf-select", "snowman-acc-select", "snowman-scale-input"].forEach((id) => {
+            document.getElementById(id).addEventListener("input", updateSnowmanPreview);
+            document.getElementById(id).addEventListener("change", updateSnowmanPreview);
+        });
+
+        document.getElementById("submit-snowman-btn").addEventListener("click", async () => {
+            if (isSubmittingSnowman) return;
+            const btn = document.getElementById("submit-snowman-btn");
+            const nick = (document.getElementById("snowman-nickname-input").value || getMyNickname()).trim();
+            if (!nick) return showToast("눈사람 이름을 입력해 주세요.", "⚠️");
+
+            isSubmittingSnowman = true; btn.disabled = true; const prev = btn.textContent; btn.textContent = "눈사람 세우는 중...";
+            try {
+                const res = await sbFetch("/rpc/insert_snowman", {
+                    method: "POST",
+                    body: JSON.stringify({
+                        p_nickname: nick,
+                        p_hat: document.getElementById("snowman-hat-select").value,
+                        p_scarf: document.getElementById("snowman-scarf-select").value,
+                        p_accessory: document.getElementById("snowman-acc-select").value,
+                        p_scale: Number(document.getElementById("snowman-scale-input").value || 1)
+                    })
+                });
+                if (!res?.ok) return showToast("눈사람 생성에 실패했습니다.", "⚠️");
+                document.getElementById("snowman-create-modal").classList.add("modal-hidden");
+                audioEngine.playWishHangSound();
+                await loadWishTreeAndSnowmen();
+                currentTreePage = Math.max(0, Math.ceil(snowmanItems.length / SNOWMEN_PER_PAGE) - 1);
+                renderTreePage();
+                showToast(`${nick}님의 눈사람이 광장에 세워졌어요!`, "⛄");
+            } catch (err) {
+                console.error(err); showToast("눈사람 저장 중 오류가 발생했습니다.", "⚠️");
+            } finally {
+                isSubmittingSnowman = false; btn.disabled = false; btn.textContent = prev;
             }
         });
+
+        // 눈사람 편지 보내기 & 제작자 본인 편지함 열기
+        document.getElementById("snowman-letter-close").addEventListener("click", () => document.getElementById("snowman-letter-modal").classList.add("modal-hidden"));
+        document.getElementById("send-snowman-letter-btn").addEventListener("click", async () => {
+            if (!selectedSnowman || isSendingLetter) return;
+            const sender = (document.getElementById("letter-sender-input").value || getMyNickname()).trim();
+            const letter = document.getElementById("letter-text-input").value.trim();
+            if (!sender) return showToast("보내는 사람 이름을 입력해 주세요.", "⚠️");
+            if (letter.length < 2) return showToast("편지 내용을 2자 이상 입력해 주세요.", "⚠️");
+
+            isSendingLetter = true;
+            try {
+                const res = await sbFetch("/rpc/send_snowman_letter", {
+                    method: "POST",
+                    body: JSON.stringify({ p_snowman_id: selectedSnowman.id, p_sender: sender, p_letter: letter })
+                });
+                if (!res?.ok) return showToast("편지 전송에 실패했습니다.", "⚠️");
+                document.getElementById("letter-text-input").value = "";
+                audioEngine.playLetterSendSound();
+                showToast(`${selectedSnowman.nickname}님 눈사람에게 비밀 편지를 보냈어요!`, "💌");
+            } catch (err) {
+                console.error(err); showToast("편지 전송 중 오류가 발생했습니다.", "⚠️");
+            } finally { isSendingLetter = false; }
+        });
+
+        document.getElementById("read-my-letters-btn").addEventListener("click", async () => {
+            if (!selectedSnowman) return;
+            const viewer = getMyNickname().trim();
+            const inboxBox = document.getElementById("snowman-letters-inbox");
+            const listEl = document.getElementById("snowman-letters-list");
+            inboxBox.classList.remove("hidden");
+
+            if (!viewer) {
+                listEl.innerHTML = `<p class="text-xs text-rose-800">상단에서 내 이름을 먼저 등록해 주세요.</p>`;
+                return;
+            }
+            try {
+                const res = await sbFetch("/rpc/get_snowman_letters", {
+                    method: "POST",
+                    body: JSON.stringify({ p_snowman_id: selectedSnowman.id, p_viewer_nickname: viewer })
+                });
+                if (!res?.ok) {
+                    audioEngine.playLockedKnock();
+                    listEl.innerHTML = `<p class="text-xs text-rose-800 font-semibold">🔒 이 눈사람을 만든 사람(${selectedSnowman.nickname})만 편지를 읽을 수 있습니다.</p>`;
+                    return;
+                }
+                const letters = Array.isArray(res.letters) ? res.letters : [];
+                if (letters.length === 0) {
+                    listEl.innerHTML = `<p class="text-xs text-amber-900/70">아직 도착한 편지가 없습니다.</p>`;
+                    return;
+                }
+                listEl.innerHTML = letters.map((l) => `
+                    <div class="p-3 rounded-xl bg-white/65 border border-amber-900/20">
+                        <div class="text-[11px] font-bold text-amber-900 mb-1">From. ${l.sender} · ${new Date(l.created_at).toLocaleString("ko-KR")}</div>
+                        <p class="font-serif-kr text-sm whitespace-pre-line">${l.letter}</p>
+                    </div>
+                `).join("");
+            } catch (err) {
+                console.error(err);
+                listEl.innerHTML = `<p class="text-xs text-rose-800">편지함을 불러오지 못했습니다.</p>`;
+            }
+        });
+
+        // 공통 컨트롤
+        document.getElementById("register-name-btn").addEventListener("click", () => registerNickname(document.getElementById("nickname-input").value));
         document.getElementById("refresh-users-btn").addEventListener("click", loadRegisteredUsers);
         document.getElementById("send-quote-btn").addEventListener("click", sendQuoteToRecipient);
         document.getElementById("open-inbox-btn").addEventListener("click", openInboxModal);
-        document.getElementById("inbox-close-btn").addEventListener("click", () => {
-            document.getElementById("inbox-modal").classList.add("modal-hidden");
-        });
-        document.getElementById("inbox-modal").addEventListener("click", (e) => {
-            if (e.target === e.currentTarget) e.currentTarget.classList.add("modal-hidden");
-        });
-
+        document.getElementById("inbox-close-btn").addEventListener("click", () => document.getElementById("inbox-modal").classList.add("modal-hidden"));
         document.getElementById("bgm-toggle").addEventListener("click", async () => {
             const playing = await audioEngine.toggleBgm();
             document.getElementById("bgm-icon").textContent = playing ? "🎵" : "🔇";
             document.getElementById("bgm-text").textContent = playing ? "캐럴 오르골 끄기" : "캐럴 오르골 켜기";
         });
-
         document.getElementById("mode-toggle").addEventListener("click", () => {
             testMode = !testMode;
             document.getElementById("mode-icon").textContent = testMode ? "🔓" : "📅";
             document.getElementById("mode-text").textContent = testMode ? "테스트 모드: 모두 열기 가능" : "실제 날짜 잠금 모드";
             renderCalendar();
         });
-
         document.getElementById("reset-btn").addEventListener("click", () => confirmModal.classList.remove("modal-hidden"));
         document.getElementById("confirm-no").addEventListener("click", () => confirmModal.classList.add("modal-hidden"));
         document.getElementById("confirm-yes").addEventListener("click", () => {
-            openedDays.clear();
-            openCombo = 0;
-            saveState();
-            renderCalendar();
-            confirmModal.classList.add("modal-hidden");
+            openedDays.clear(); openCombo = 0; saveState(); renderCalendar(); confirmModal.classList.add("modal-hidden");
             showToast("캘린더가 깨끗하게 초기화되었습니다.", "❄️");
         });
-
-        document.getElementById("modal-close-x").addEventListener("click", closeQuoteModal);
-        document.getElementById("modal-close-btn").addEventListener("click", closeQuoteModal);
-        document.getElementById("copy-quote-btn").addEventListener("click", copyCurrentQuote);
-
-        quoteModal.addEventListener("click", (e) => {
-            if (e.target === quoteModal) closeQuoteModal();
-        });
-        confirmModal.addEventListener("click", (e) => {
-            if (e.target === confirmModal) confirmModal.classList.add("modal-hidden");
+        document.getElementById("modal-close-x").addEventListener("click", () => quoteModal.classList.add("modal-hidden"));
+        document.getElementById("modal-close-btn").addEventListener("click", () => quoteModal.classList.add("modal-hidden"));
+        document.getElementById("copy-quote-btn").addEventListener("click", () => {
+            if (!currentModalItem) return;
+            navigator.clipboard?.writeText(`[12월 ${currentModalItem.day}일]\n"${currentModalItem.quote}"\n- ${currentModalItem.author}`);
+            showToast("명언이 복사되었어요!", "📋");
         });
         document.addEventListener("keydown", (e) => {
             if (e.key === "Escape") {
-                closeQuoteModal();
-                confirmModal.classList.add("modal-hidden");
-                document.getElementById("inbox-modal").classList.add("modal-hidden");
-                document.getElementById("wish-modal").classList.add("modal-hidden");
-                document.getElementById("wish-detail-modal").classList.add("modal-hidden");
+                ["quote-modal", "confirm-modal", "inbox-modal", "wish-modal", "wish-detail-modal", "snowman-create-modal", "snowman-letter-modal"]
+                    .forEach((id) => document.getElementById(id).classList.add("modal-hidden"));
             }
         });
 
+        function openQuoteModal(item) {
+            currentModalItem = item;
+            document.getElementById("modal-icon").textContent = item.icon;
+            document.getElementById("modal-date-title").textContent = item.day === 25 ? "🎄 12월 25일 크리스마스의 특별한 선물 🎄" : `12월 ${item.day}일의 선물`;
+            document.getElementById("modal-quote-text").textContent = item.quote;
+            document.getElementById("modal-quote-author").textContent = `- ${item.author} -`;
+            document.getElementById("modal-wish-text").textContent = item.wish;
+            renderRecipientSelect();
+            quoteModal.classList.remove("modal-hidden");
+        }
+
+        let toastTimeout = null;
+        function showToast(message, icon = "✨") {
+            const toast = document.getElementById("toast");
+            document.getElementById("toast-msg").textContent = message;
+            document.getElementById("toast-icon").textContent = icon;
+            toast.classList.remove("translate-y-20", "opacity-0");
+            clearTimeout(toastTimeout);
+            toastTimeout = setTimeout(() => toast.classList.add("translate-y-20", "opacity-0"), 3200);
+        }
+
+        const santaSleigh = document.getElementById("santa-sleigh");
+        santaSleigh.addEventListener("click", (e) => {
+            audioEngine.playSleighBells();
+            spawnCardSparkles(e.clientX, e.clientY, 30);
+            showToast("🎅 호호호! 눈사람 광장에도 행운이 내릴 거예요!", "🎅");
+        });
+        setTimeout(() => {
+            santaSleigh.classList.add("santa-flying");
+            setInterval(() => {
+                santaSleigh.classList.remove("santa-flying");
+                void santaSleigh.offsetWidth;
+                santaSleigh.style.top = `${10 + Math.random() * 25}%`;
+                santaSleigh.classList.add("santa-flying");
+            }, 26000);
+        }, 4000);
+
         /**
-         * 9. 배경 눈 내리는 효과 & 별빛/폭죽 캔버스
+         * 6. 눈 & 파티클 캔버스
          */
-        const snowCanvas = document.getElementById("snow-canvas");
-        const snowCtx = snowCanvas.getContext("2d");
-        let snowflakes = [];
+        const snowCanvas = document.getElementById("snow-canvas"), snowCtx = snowCanvas.getContext("2d");
+        const confettiCanvas = document.getElementById("confetti-canvas"), confettiCtx = confettiCanvas.getContext("2d");
+        let snowflakes = [], particles = [], particleAnimating = false;
 
         function resizeCanvases() {
-            snowCanvas.width = window.innerWidth;
-            snowCanvas.height = window.innerHeight;
-            confettiCanvas.width = window.innerWidth;
-            confettiCanvas.height = window.innerHeight;
+            snowCanvas.width = confettiCanvas.width = window.innerWidth;
+            snowCanvas.height = confettiCanvas.height = window.innerHeight;
         }
-
         function initSnowflakes() {
-            const count = Math.min(115, Math.floor(window.innerWidth / 12));
-            snowflakes = Array.from({ length: count }, () => ({
-                x: Math.random() * snowCanvas.width,
-                y: Math.random() * snowCanvas.height,
-                r: Math.random() * 2.8 + 1,
-                speedY: Math.random() * 1.1 + 0.4,
-                speedX: Math.random() * 0.6 - 0.3,
-                opacity: Math.random() * 0.6 + 0.3
+            snowflakes = Array.from({ length: Math.min(115, Math.floor(window.innerWidth / 12)) }, () => ({
+                x: Math.random() * snowCanvas.width, y: Math.random() * snowCanvas.height,
+                r: Math.random() * 2.8 + 1, speedY: Math.random() * 1.1 + 0.4,
+                speedX: Math.random() * 0.6 - 0.3, opacity: Math.random() * 0.6 + 0.3
             }));
         }
-
         function animateSnow() {
             snowCtx.clearRect(0, 0, snowCanvas.width, snowCanvas.height);
-            snowflakes.forEach((flake) => {
-                snowCtx.beginPath();
-                snowCtx.arc(flake.x, flake.y, flake.r, 0, Math.PI * 2);
-                snowCtx.fillStyle = `rgba(255, 255, 255, ${flake.opacity})`;
-                snowCtx.fill();
-                flake.y += flake.speedY;
-                flake.x += flake.speedX + Math.sin(flake.y * 0.01) * 0.25;
-                if (flake.y > snowCanvas.height) flake.y = -5;
-                if (flake.x > snowCanvas.width) flake.x = 0;
-                if (flake.x < 0) flake.x = snowCanvas.width;
+            snowflakes.forEach((f) => {
+                snowCtx.beginPath(); snowCtx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+                snowCtx.fillStyle = `rgba(255,255,255,${f.opacity})`; snowCtx.fill();
+                f.y += f.speedY; f.x += f.speedX;
+                if (f.y > snowCanvas.height) f.y = -5;
+                if (f.x > snowCanvas.width) f.x = 0;
+                if (f.x < 0) f.x = snowCanvas.width;
             });
             requestAnimationFrame(animateSnow);
         }
-
-        const confettiCanvas = document.getElementById("confetti-canvas");
-        const confettiCtx = confettiCanvas.getContext("2d");
-        let particles = [];
-        let particleAnimating = false;
-
         function spawnCardSparkles(originX, originY, count = 24) {
-            const colors = ["#fef08a", "#fbbf24", "#ffffff", "#fde68a", "#34d399"];
+            const colors = ["#fef08a", "#fbbf24", "#ffffff", "#34d399"];
             for (let i = 0; i < count; i++) {
-                const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.4;
-                const speed = Math.random() * 5.5 + 2;
-                particles.push({
-                    type: "star",
-                    x: originX,
-                    y: originY,
-                    vx: Math.cos(angle) * speed,
-                    vy: Math.sin(angle) * speed - 1.5,
-                    size: Math.random() * 4 + 2.5,
-                    color: colors[Math.floor(Math.random() * colors.length)],
-                    alpha: 1,
-                    decay: Math.random() * 0.022 + 0.018,
-                    gravity: 0.12
-                });
+                const a = (Math.PI * 2 * i) / count, s = Math.random() * 5 + 2;
+                particles.push({ type: "star", x: originX, y: originY, vx: Math.cos(a) * s, vy: Math.sin(a) * s - 1.5, size: Math.random() * 4 + 2, color: colors[i % colors.length], alpha: 1, decay: 0.025, gravity: 0.12 });
             }
-            startParticleLoop();
+            if (!particleAnimating) { particleAnimating = true; animateParticles(); }
         }
-
         function launchCelebrationConfetti() {
-            const colors = ["#fbbf24", "#ef4444", "#10b981", "#fef08a", "#ffffff"];
-            for (let i = 0; i < 140; i++) {
-                particles.push({
-                    type: "confetti",
-                    x: confettiCanvas.width / 2 + (Math.random() - 0.5) * 240,
-                    y: confettiCanvas.height / 2,
-                    vx: (Math.random() - 0.5) * 15,
-                    vy: (Math.random() - 0.85) * 16,
-                    size: Math.random() * 8 + 4,
-                    color: colors[Math.floor(Math.random() * colors.length)],
-                    rotation: Math.random() * 360,
-                    vRot: (Math.random() - 0.5) * 10,
-                    alpha: 1,
-                    decay: 0.004,
-                    gravity: 0.32
-                });
+            const colors = ["#fbbf24", "#ef4444", "#10b981", "#ffffff"];
+            for (let i = 0; i < 120; i++) {
+                particles.push({ type: "confetti", x: confettiCanvas.width / 2 + (Math.random() - 0.5) * 240, y: confettiCanvas.height / 2, vx: (Math.random() - 0.5) * 15, vy: (Math.random() - 0.85) * 16, size: Math.random() * 8 + 4, color: colors[i % colors.length], rotation: Math.random() * 360, vRot: (Math.random() - 0.5) * 10, alpha: 1, decay: 0.005, gravity: 0.32 });
             }
-            startParticleLoop();
+            if (!particleAnimating) { particleAnimating = true; animateParticles(); }
         }
-
-        function startParticleLoop() {
-            if (!particleAnimating) {
-                particleAnimating = true;
-                animateParticles();
-            }
-        }
-
         function animateParticles() {
             confettiCtx.clearRect(0, 0, confettiCanvas.width, confettiCanvas.height);
             particles = particles.filter((p) => {
-                p.x += p.vx;
-                p.y += p.vy;
-                p.vy += p.gravity;
-                p.vx *= 0.97;
-                p.alpha -= p.decay;
+                p.x += p.vx; p.y += p.vy; p.vy += p.gravity; p.vx *= 0.97; p.alpha -= p.decay;
                 if (p.alpha <= 0 || p.y > confettiCanvas.height + 30) return false;
-
-                confettiCtx.save();
-                confettiCtx.globalAlpha = Math.max(0, p.alpha);
+                confettiCtx.save(); confettiCtx.globalAlpha = Math.max(0, p.alpha);
                 if (p.type === "star") {
-                    confettiCtx.fillStyle = p.color;
-                    confettiCtx.shadowColor = p.color;
-                    confettiCtx.shadowBlur = 8;
-                    confettiCtx.beginPath();
-                    confettiCtx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
-                    confettiCtx.fill();
+                    confettiCtx.fillStyle = p.color; confettiCtx.beginPath(); confettiCtx.arc(p.x, p.y, p.size, 0, Math.PI * 2); confettiCtx.fill();
                 } else {
-                    p.rotation += p.vRot;
-                    confettiCtx.translate(p.x, p.y);
-                    confettiCtx.rotate((p.rotation * Math.PI) / 180);
-                    confettiCtx.fillStyle = p.color;
-                    confettiCtx.fillRect(-p.size / 2, -p.size / 2, p.size, p.size * 0.6);
+                    p.rotation += p.vRot; confettiCtx.translate(p.x, p.y); confettiCtx.rotate((p.rotation * Math.PI) / 180);
+                    confettiCtx.fillStyle = p.color; confettiCtx.fillRect(-p.size / 2, -p.size / 2, p.size, p.size * 0.6);
                 }
-                confettiCtx.restore();
-                return true;
+                confettiCtx.restore(); return true;
             });
-
-            if (particles.length > 0) {
-                requestAnimationFrame(animateParticles);
-            } else {
-                particleAnimating = false;
-                confettiCtx.clearRect(0, 0, confettiCanvas.width, confettiCanvas.height);
-            }
+            if (particles.length > 0) requestAnimationFrame(animateParticles);
+            else { particleAnimating = false; confettiCtx.clearRect(0, 0, confettiCanvas.width, confettiCanvas.height); }
         }
 
-        window.addEventListener("resize", () => {
-            resizeCanvases();
-            renderFairyLights();
-        });
-
+        window.addEventListener("resize", () => { resizeCanvases(); renderFairyLights(); });
         window.onload = function () {
-            loadState();
-            setMyNickname(getMyNickname());
-            updateDdayBadge();
-            renderFairyLights();
-            renderCalendar();
-            resizeCanvases();
-            initSnowflakes();
-            animateSnow();
-            loadRegisteredUsers();
-            loadWishTree();
+            loadState(); setMyNickname(getMyNickname()); updateDdayBadge(); renderFairyLights();
+            renderCalendar(); resizeCanvases(); initSnowflakes(); animateSnow();
+            loadRegisteredUsers(); loadWishTreeAndSnowmen();
         };
     </script>
 </body>
