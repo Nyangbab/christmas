@@ -778,19 +778,10 @@
         /**
          * 0. Supabase 설정
          */
-
         const SUPABASE_URL = "https://nzeeqpvkkimnuarvryky.supabase.co";
         const SUPABASE_ANON_KEY = "sb_publishable_O6q4g0KCSbzlQvF1wXfaTA_LkuH9Iob";
         const MY_NICKNAME_STORAGE_KEY = "christmas_advent_my_nickname_v1";
         const BGM_AUDIO_URL = "./sound.mp3";
-        const ADMIN_TOKEN_KEY = "christmas_advent_admin_token_v1";
-
-        function createEl(tag, className = "", text = "") {
-            const el = document.createElement(tag);
-            if (className) el.className = className;
-            if (text !== "") el.textContent = text;
-            return el;
-        }
 
         let registeredUsers = [];
 
@@ -835,7 +826,7 @@
                 return;
             }
             try {
-                const rows = await sbFetch("/rpc/get_advent_users", { method: "POST", body: "{}" });
+                const rows = await sbFetch("/advent_users?select=id,nickname,created_at&order=nickname.asc");
                 registeredUsers = Array.isArray(rows) ? rows : [];
                 document.getElementById("registered-count-label").textContent = String(registeredUsers.length);
                 renderRecipientSelect();
@@ -848,23 +839,19 @@
         function renderRecipientSelect() {
             const select = document.getElementById("recipient-select");
             const myName = getMyNickname();
-            select.replaceChildren();
-        
-            const placeholder = createEl(
-                "option",
-                "",
-                !isSupabaseConfigured()
-                    ? "Supabase URL/KEY를 먼저 입력하세요"
-                    : registeredUsers.length === 0
-                        ? "등록된 이름이 없습니다"
-                        : "받는 사람 선택"
-            );
-            placeholder.value = "";
-            select.appendChild(placeholder);
-        
+            if (!isSupabaseConfigured()) {
+                select.innerHTML = `<option value="">Supabase URL/KEY를 먼저 입력하세요</option>`;
+                return;
+            }
+            if (registeredUsers.length === 0) {
+                select.innerHTML = `<option value="">등록된 이름이 없습니다</option>`;
+                return;
+            }
+            select.innerHTML = `<option value="">받는 사람 선택</option>`;
             registeredUsers.forEach((u) => {
-                const opt = createEl("option", "", u.nickname === myName ? `${u.nickname} (나)` : u.nickname);
+                const opt = document.createElement("option");
                 opt.value = u.nickname;
+                opt.textContent = u.nickname === myName ? `${u.nickname} (나)` : u.nickname;
                 select.appendChild(opt);
             });
         }
@@ -872,23 +859,41 @@
         async function registerNickname(nickname) {
             const cleaned = nickname.trim();
             if (!cleaned) return showToast("이름을 입력해 주세요.", "⚠️");
-                
+            const currentName = getMyNickname();
             try {
-                const res = await sbFetch("/rpc/register_advent_user", {
-                    method: "POST",
-                    body: JSON.stringify({ p_nickname: cleaned })
-                });
-                if (!res?.ok) {
-                    if (res?.error === "DUPLICATE_NICKNAME") {
-                        return showToast(`"${cleaned}" 이름은 이미 사용 중입니다.`, "⚠️");
-                    }
-                    return showToast("이름 등록에 실패했습니다.", "⚠️");
+                const duplicates = await sbFetch(`/advent_users?select=id,nickname&nickname=eq.${encodeURIComponent(cleaned)}`);
+                if (Array.isArray(duplicates) && duplicates.length > 0) {
+                    showToast(currentName === cleaned ? "현재 사용 중인 이름과 같습니다." : `"${cleaned}" 이름은 이미 사용 중입니다.`, "⚠️");
+                    return;
                 }
-                setMyNickname(res.nickname);
-                document.getElementById("nickname-input").value = "";
-                await loadRegisteredUsers();
-                await loadWishTreeAndSnowmen();
-                showToast(`"${res.nickname}" 이름이 등록되었습니다.`, "✅");
+                if (currentName) {
+                    const updatedRows = await sbFetch(`/advent_users?nickname=eq.${encodeURIComponent(currentName)}`, {
+                        method: "PATCH",
+                        headers: { "Prefer": "return=representation" },
+                        body: JSON.stringify({ nickname: cleaned })
+                    });
+                    if (!Array.isArray(updatedRows) || updatedRows.length === 0) {
+                        return showToast("기존 이름 수정 권한을 확인해 주세요.", "⚠️");
+                    }
+                    await sbFetch(`/advent_quotes?sender=eq.${encodeURIComponent(currentName)}`, { method: "PATCH", body: JSON.stringify({ sender: cleaned }) });
+                    await sbFetch(`/advent_quotes?recipient=eq.${encodeURIComponent(currentName)}`, { method: "PATCH", body: JSON.stringify({ recipient: cleaned }) });
+                    setMyNickname(cleaned);
+                    document.getElementById("nickname-input").value = "";
+                    await loadRegisteredUsers();
+                    await loadWishTreeAndSnowmen();
+                    showToast(`이름이 "${cleaned}"(으)로 변경되었습니다.`, "✅");
+                } else {
+                    await sbFetch("/advent_users", {
+                        method: "POST",
+                        headers: { "Prefer": "return=representation" },
+                        body: JSON.stringify({ nickname: cleaned })
+                    });
+                    setMyNickname(cleaned);
+                    document.getElementById("nickname-input").value = "";
+                    await loadRegisteredUsers();
+                    await loadWishTreeAndSnowmen();
+                    showToast(`"${cleaned}" 이름이 등록되었습니다.`, "✅");
+                }
             } catch (err) {
                 console.error("이름 등록 실패:", err);
                 showToast("이름 처리 중 오류가 발생했습니다.", "⚠️");
@@ -940,44 +945,28 @@
             const listEl = document.getElementById("inbox-list");
             const myName = getMyNickname();
             inboxModal.classList.remove("modal-hidden");
-            listEl.replaceChildren();
-                
-            if (!myName) {
-                listEl.appendChild(createEl("p", "text-slate-400 text-center py-6", "상단에서 내 이름을 먼저 등록해 주세요."));
-                return;
-            }
-            listEl.appendChild(createEl("p", "text-slate-400 text-center py-6", "불러오는 중..."));
-        
+            if (!myName) return (listEl.innerHTML = `<p class="text-slate-400 text-center py-6">상단에서 내 이름을 먼저 등록해 주세요.</p>`);
+            listEl.innerHTML = `<p class="text-slate-400 text-center py-6">불러오는 중...</p>`;
             try {
-                const quotes = await sbFetch("/rpc/get_my_quotes", {
-                    method: "POST",
-                    body: JSON.stringify({ p_nickname: myName })
-                });
-                const list = Array.isArray(quotes) ? quotes : [];
-                document.getElementById("inbox-badge").textContent = String(list.length);
-                listEl.replaceChildren();
-            
-                if (list.length === 0) {
-                    listEl.appendChild(createEl("p", "text-slate-400 text-center py-6", `"${myName}"님에게 도착한 명언이 없습니다.`));
+                const quotes = await fetchReceivedQuotes(myName);
+                document.getElementById("inbox-badge").textContent = String(quotes.length);
+                if (quotes.length === 0) {
+                    listEl.innerHTML = `<p class="text-slate-400 text-center py-6">"${myName}"님에게 도착한 명언이 없습니다.</p>`;
                     return;
                 }
-            
-                list.forEach((q) => {
-                    const card = createEl("div", "p-4 rounded-2xl bg-white/5 border border-white/10 space-y-1.5");
-                    const top = createEl("div", "flex items-center justify-between text-xs text-amber-300");
-                    top.appendChild(createEl("span", "", `보낸 사람: ${q.sender} · 12월 ${q.day}일`));
-                    top.appendChild(createEl("span", "text-slate-400", new Date(q.created_at).toLocaleString("ko-KR")));
-                
-                    card.appendChild(top);
-                    card.appendChild(createEl("p", "font-serif-kr text-sm text-amber-50 font-semibold leading-relaxed", `"${q.quote}"`));
-                    card.appendChild(createEl("p", "text-xs text-amber-200/80", `- ${q.author} -`));
-                    if (q.message) {
-                        card.appendChild(createEl("p", "text-xs text-emerald-300 pt-1", `💬 "${q.message}"`));
-                    }
-                    listEl.appendChild(card);
-                });
+                listEl.innerHTML = quotes.map((q) => `
+                    <div class="p-4 rounded-2xl bg-white/5 border border-white/10 space-y-1.5">
+                        <div class="flex items-center justify-between text-xs text-amber-300">
+                            <span>보낸 사람: <strong>${q.sender}</strong> · 12월 ${q.day}일</span>
+                            <span class="text-slate-400">${new Date(q.created_at).toLocaleString("ko-KR")}</span>
+                        </div>
+                        <p class="font-serif-kr text-sm text-amber-50 font-semibold leading-relaxed">"${q.quote}"</p>
+                        <p class="text-xs text-amber-200/80">- ${q.author} -</p>
+                        ${q.message ? `<p class="text-xs text-emerald-300 pt-1">💬 "${q.message}"</p>` : ""}
+                    </div>
+                `).join("");
             } catch (_) {
-                listEl.replaceChildren(createEl("p", "text-rose-300 text-center py-6", "받은 명언을 불러오지 못했습니다."));
+                listEl.innerHTML = `<p class="text-rose-300 text-center py-6">받은 명언을 불러오지 못했습니다.</p>`;
             }
         }
 
