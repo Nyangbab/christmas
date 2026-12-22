@@ -1518,6 +1518,10 @@
             audioEngine.playOrnamentSparkle();
         }
 
+        document.getElementById("snowman-letter-close").addEventListener("click", () => {
+            document.getElementById("snowman-letter-modal").classList.add("modal-hidden");
+        });
+
         document.getElementById("snowman-inbox-close").addEventListener("click", () => {
             document.getElementById("snowman-inbox-modal").classList.add("modal-hidden");
         });
