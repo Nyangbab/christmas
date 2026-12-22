@@ -1574,6 +1574,37 @@
             }
         });
 
+        document.getElementById("send-snowman-letter-btn").addEventListener("click", async () => {
+            if (!selectedSnowman || isSendingLetter) return;
+            const sender = (document.getElementById("letter-sender-input").value || getMyNickname()).trim();
+            const letter = document.getElementById("letter-text-input").value.trim();
+            if (!sender) return showToast("보내는 사람 이름을 입력해 주세요.", "⚠️");
+            if (letter.length < 2) return showToast("편지 내용을 2자 이상 입력해 주세요.", "⚠️");
+
+            isSendingLetter = true;
+            const btn = document.getElementById("send-snowman-letter-btn");
+            const prevText = btn.textContent;
+            btn.disabled = true;
+            btn.textContent = "보내는 중...";
+            try {
+                const res = await sbFetch("/rpc/send_snowman_letter", {
+                    method: "POST",
+                    body: JSON.stringify({ p_snowman_id: selectedSnowman.id, p_sender: sender, p_letter: letter })
+                });
+                if (!res?.ok) return showToast(res?.error || "편지 전송에 실패했습니다.", "⚠️");
+                document.getElementById("letter-text-input").value = "";
+                audioEngine.playLetterSendSound();
+                showToast(`${selectedSnowman.nickname}님 눈사람에게 비밀 편지를 보냈어요!`, "💌");
+            } catch (err) {
+                console.error(err);
+                showToast("편지 전송 중 오류가 발생했습니다.", "⚠️");
+            } finally {
+                isSendingLetter = false;
+                btn.disabled = false;
+                btn.textContent = prevText;
+            }
+        });
+
         // 공통 컨트롤
         document.getElementById("register-name-btn").addEventListener("click", () => registerNickname(document.getElementById("nickname-input").value));
         document.getElementById("refresh-users-btn").addEventListener("click", loadRegisteredUsers);
