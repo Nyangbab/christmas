@@ -732,10 +732,38 @@
                     🔒 내 편지함 열기
                 </button>
             </div>
+        </div>
+    </div>
 
-            <div id="snowman-letters-inbox" class="hidden pt-3 border-t border-amber-900/25 space-y-2.5">
-                <p class="text-xs font-bold text-[#5c3d1e]">📬 도착한 비밀 편지</p>
-                <div id="snowman-letters-list" class="space-y-2 text-sm text-[#3b2613]"></div>
+    <!-- 눈사람 비밀 편지함 (목록 → 상세 보기) 모달 -->
+    <div id="snowman-inbox-modal" class="fixed inset-0 z-50 flex items-center justify-center p-4 modal-backdrop modal-hidden" role="dialog" aria-modal="true">
+        <div class="modal-panel w-full max-w-lg max-h-[88vh] flex flex-col rounded-3xl paper-sheet p-6 sm:p-7 space-y-4">
+            <div class="flex items-start justify-between border-b border-amber-900/20 pb-3">
+                <div>
+                    <p class="text-xs font-semibold text-amber-800/80">📬 SECRET MAILBOX</p>
+                    <h3 id="snowman-inbox-title" class="font-serif-kr text-xl font-bold text-[#3b2613]">도착한 비밀 편지함</h3>
+                </div>
+                <button id="snowman-inbox-close" type="button" class="w-8 h-8 rounded-full bg-amber-900/10 hover:bg-amber-900/20 text-[#3b2613] font-bold">✕</button>
+            </div>
+
+            <!-- 1단계: 편지 목록 뷰 -->
+            <div id="snowman-inbox-list-view" class="overflow-y-auto space-y-2.5 pr-1">
+                <div id="snowman-letters-list" class="space-y-2.5 text-sm text-[#3b2613]"></div>
+            </div>
+
+            <!-- 2단계: 선택한 편지 상세 뷰 -->
+            <div id="snowman-inbox-detail-view" class="hidden overflow-y-auto space-y-4 pr-1">
+                <button id="snowman-inbox-back-btn" type="button"
+                    class="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-amber-900/15 hover:bg-amber-900/25 text-xs font-bold text-[#3b2613] transition">
+                    ← 목록으로
+                </button>
+                <div class="rounded-2xl bg-white/75 border border-amber-900/25 p-5 space-y-3 shadow-inner">
+                    <div class="flex items-center justify-between border-b border-amber-900/15 pb-2 text-xs text-amber-900">
+                        <span>From. <strong id="detail-letter-sender" class="text-sm text-[#3b2613]"></strong></span>
+                        <span id="detail-letter-date" class="text-amber-800/80"></span>
+                    </div>
+                    <p id="detail-letter-body" class="font-serif-kr text-base leading-8 text-[#2f1d0e] whitespace-pre-line break-keep min-h-[120px]"></p>
+                </div>
             </div>
         </div>
     </div>
@@ -1404,12 +1432,25 @@
             }
         });
 
-        // 눈사람 생성 모달
+        let currentSnowmanLetters = [];
+
+        function hasSnowmanForNickname(nickname) {
+            if (!nickname) return false;
+            return snowmanItems.some((sm) => sm.nickname === nickname.trim());
+        }
+
+        // 눈사람 생성 모달 열기 (1인당 1개 제한)
         document.getElementById("open-snowman-modal-btn").addEventListener("click", () => {
-            document.getElementById("snowman-nickname-input").value = getMyNickname();
+            const myName = getMyNickname().trim();
+            if (myName && hasSnowmanForNickname(myName)) {
+                audioEngine.playLockedKnock();
+                return showToast(`"${myName}"님은 이미 눈사람을 만들었습니다! (1인당 1개)`, "⚠️");
+            }
+            document.getElementById("snowman-nickname-input").value = myName;
             updateSnowmanPreview();
             document.getElementById("snowman-create-modal").classList.remove("modal-hidden");
         });
+
         document.getElementById("snowman-create-close").addEventListener("click", () => document.getElementById("snowman-create-modal").classList.add("modal-hidden"));
         ["snowman-nickname-input", "snowman-hat-select", "snowman-scarf-select", "snowman-acc-select", "snowman-scale-input"].forEach((id) => {
             document.getElementById(id).addEventListener("input", updateSnowmanPreview);
@@ -1421,6 +1462,10 @@
             const btn = document.getElementById("submit-snowman-btn");
             const nick = (document.getElementById("snowman-nickname-input").value || getMyNickname()).trim();
             if (!nick) return showToast("눈사람 이름을 입력해 주세요.", "⚠️");
+            if (hasSnowmanForNickname(nick)) {
+                audioEngine.playLockedKnock();
+                return showToast(`"${nick}"님의 눈사람이 이미 광장에 있습니다. (1인당 1개)`, "⚠️");
+            }
 
             isSubmittingSnowman = true; btn.disabled = true; const prev = btn.textContent; btn.textContent = "눈사람 세우는 중...";
             try {
@@ -1434,7 +1479,7 @@
                         p_scale: Number(document.getElementById("snowman-scale-input").value || 1)
                     })
                 });
-                if (!res?.ok) return showToast("눈사람 생성에 실패했습니다.", "⚠️");
+                if (!res?.ok) return showToast(res?.error || "눈사람 생성에 실패했습니다. (1인당 1개)", "⚠️");
                 document.getElementById("snowman-create-modal").classList.add("modal-hidden");
                 audioEngine.playWishHangSound();
                 await loadWishTreeAndSnowmen();
@@ -1448,41 +1493,44 @@
             }
         });
 
-        // 눈사람 편지 보내기 & 제작자 본인 편지함 열기
-        document.getElementById("snowman-letter-close").addEventListener("click", () => document.getElementById("snowman-letter-modal").classList.add("modal-hidden"));
-        document.getElementById("send-snowman-letter-btn").addEventListener("click", async () => {
-            if (!selectedSnowman || isSendingLetter) return;
-            const sender = (document.getElementById("letter-sender-input").value || getMyNickname()).trim();
-            const letter = document.getElementById("letter-text-input").value.trim();
-            if (!sender) return showToast("보내는 사람 이름을 입력해 주세요.", "⚠️");
-            if (letter.length < 2) return showToast("편지 내용을 2자 이상 입력해 주세요.", "⚠️");
+        // 눈사람 편지 모달 열기 (기존 snowman-letters-inbox 참조 제거)
+        function openSnowmanLetterModal(snowman) {
+            selectedSnowman = snowman;
+            audioEngine.playOrnamentSparkle();
+            document.getElementById("letter-modal-title").textContent = `${snowman.nickname}님의 눈사람에게 편지`;
+            document.getElementById("letter-sender-input").value = getMyNickname();
+            document.getElementById("letter-text-input").value = "";
+            document.getElementById("snowman-letter-modal").classList.remove("modal-hidden");
+        }
 
-            isSendingLetter = true;
-            try {
-                const res = await sbFetch("/rpc/send_snowman_letter", {
-                    method: "POST",
-                    body: JSON.stringify({ p_snowman_id: selectedSnowman.id, p_sender: sender, p_letter: letter })
-                });
-                if (!res?.ok) return showToast("편지 전송에 실패했습니다.", "⚠️");
-                document.getElementById("letter-text-input").value = "";
-                audioEngine.playLetterSendSound();
-                showToast(`${selectedSnowman.nickname}님 눈사람에게 비밀 편지를 보냈어요!`, "💌");
-            } catch (err) {
-                console.error(err); showToast("편지 전송 중 오류가 발생했습니다.", "⚠️");
-            } finally { isSendingLetter = false; }
+        // 눈사람 편지함 모달 제어 (목록 -> 상세)
+        function showSnowmanInboxListView() {
+            document.getElementById("snowman-inbox-list-view").classList.remove("hidden");
+            document.getElementById("snowman-inbox-detail-view").classList.add("hidden");
+        }
+
+        function showSnowmanLetterDetail(letter) {
+            document.getElementById("detail-letter-sender").textContent = letter.sender;
+            document.getElementById("detail-letter-date").textContent = new Date(letter.created_at).toLocaleString("ko-KR");
+            document.getElementById("detail-letter-body").textContent = letter.letter;
+            document.getElementById("snowman-inbox-list-view").classList.add("hidden");
+            document.getElementById("snowman-inbox-detail-view").classList.remove("hidden");
+            audioEngine.playOrnamentSparkle();
+        }
+
+        document.getElementById("snowman-inbox-close").addEventListener("click", () => {
+            document.getElementById("snowman-inbox-modal").classList.add("modal-hidden");
         });
+        document.getElementById("snowman-inbox-back-btn").addEventListener("click", showSnowmanInboxListView);
 
         document.getElementById("read-my-letters-btn").addEventListener("click", async () => {
             if (!selectedSnowman) return;
             const viewer = getMyNickname().trim();
-            const inboxBox = document.getElementById("snowman-letters-inbox");
-            const listEl = document.getElementById("snowman-letters-list");
-            inboxBox.classList.remove("hidden");
-
             if (!viewer) {
-                listEl.innerHTML = `<p class="text-xs text-rose-800">상단에서 내 이름을 먼저 등록해 주세요.</p>`;
-                return;
+                audioEngine.playLockedKnock();
+                return showToast("상단에서 내 이름을 먼저 등록해 주세요.", "⚠️");
             }
+
             try {
                 const res = await sbFetch("/rpc/get_snowman_letters", {
                     method: "POST",
@@ -1490,23 +1538,39 @@
                 });
                 if (!res?.ok) {
                     audioEngine.playLockedKnock();
-                    listEl.innerHTML = `<p class="text-xs text-rose-800 font-semibold">🔒 이 눈사람을 만든 사람(${selectedSnowman.nickname})만 편지를 읽을 수 있습니다.</p>`;
-                    return;
+                    return showToast(`이 눈사람을 만든 사람(${selectedSnowman.nickname})만 편지를 읽을 수 있습니다.`, "🔒");
                 }
-                const letters = Array.isArray(res.letters) ? res.letters : [];
-                if (letters.length === 0) {
-                    listEl.innerHTML = `<p class="text-xs text-amber-900/70">아직 도착한 편지가 없습니다.</p>`;
-                    return;
+
+                currentSnowmanLetters = Array.isArray(res.letters) ? res.letters : [];
+                document.getElementById("snowman-inbox-title").textContent = `${selectedSnowman.nickname}님의 편지함 (${currentSnowmanLetters.length}통)`;
+                const listEl = document.getElementById("snowman-letters-list");
+
+                if (currentSnowmanLetters.length === 0) {
+                    listEl.innerHTML = `<p class="text-sm text-amber-900/75 text-center py-8">아직 도착한 비밀 편지가 없습니다.</p>`;
+                } else {
+                    listEl.innerHTML = "";
+                    currentSnowmanLetters.forEach((l) => {
+                        const preview = l.letter.length > 36 ? `${l.letter.slice(0, 36)}...` : l.letter;
+                        const btn = document.createElement("button");
+                        btn.type = "button";
+                        btn.className = "w-full text-left p-3.5 rounded-2xl bg-white/75 hover:bg-white border border-amber-900/20 hover:border-amber-900/40 transition shadow-sm flex flex-col gap-1";
+                        btn.innerHTML = `
+                            <div class="flex items-center justify-between text-xs">
+                                <span class="font-bold text-[#3b2613]">✉️ From. ${l.sender}</span>
+                                <span class="text-amber-800/75">${new Date(l.created_at).toLocaleDateString("ko-KR")}</span>
+                            </div>
+                            <p class="font-serif-kr text-xs text-amber-950/80 truncate">${preview}</p>
+                        `;
+                        btn.addEventListener("click", () => showSnowmanLetterDetail(l));
+                        listEl.appendChild(btn);
+                    });
                 }
-                listEl.innerHTML = letters.map((l) => `
-                    <div class="p-3 rounded-xl bg-white/65 border border-amber-900/20">
-                        <div class="text-[11px] font-bold text-amber-900 mb-1">From. ${l.sender} · ${new Date(l.created_at).toLocaleString("ko-KR")}</div>
-                        <p class="font-serif-kr text-sm whitespace-pre-line">${l.letter}</p>
-                    </div>
-                `).join("");
+
+                showSnowmanInboxListView();
+                document.getElementById("snowman-inbox-modal").classList.remove("modal-hidden");
             } catch (err) {
                 console.error(err);
-                listEl.innerHTML = `<p class="text-xs text-rose-800">편지함을 불러오지 못했습니다.</p>`;
+                showToast("편지함을 불러오지 못했습니다.", "⚠️");
             }
         });
 
@@ -1542,7 +1606,7 @@
         });
         document.addEventListener("keydown", (e) => {
             if (e.key === "Escape") {
-                ["quote-modal", "confirm-modal", "inbox-modal", "wish-modal", "wish-detail-modal", "snowman-create-modal", "snowman-letter-modal"]
+                ["quote-modal", "confirm-modal", "inbox-modal", "wish-modal", "wish-detail-modal", "snowman-create-modal", "snowman-letter-modal", "snowman-inbox-modal"]
                     .forEach((id) => document.getElementById(id).classList.add("modal-hidden"));
             }
         });
