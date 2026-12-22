@@ -752,17 +752,17 @@
             </div>
 
             <!-- 2단계: 선택한 편지 상세 뷰 -->
-            <div id="snowman-inbox-detail-view" class="hidden overflow-y-auto space-y-4 pr-1">
+            <div id="snowman-inbox-detail-view" class="hidden overflow-y-auto overflow-x-hidden space-y-4 pr-1 min-w-0">
                 <button id="snowman-inbox-back-btn" type="button"
                     class="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-amber-900/15 hover:bg-amber-900/25 text-xs font-bold text-[#3b2613] transition">
                     ← 목록으로
                 </button>
-                <div class="rounded-2xl bg-white/75 border border-amber-900/25 p-5 space-y-3 shadow-inner">
-                    <div class="flex items-center justify-between border-b border-amber-900/15 pb-2 text-xs text-amber-900">
-                        <span>From. <strong id="detail-letter-sender" class="text-sm text-[#3b2613]"></strong></span>
-                        <span id="detail-letter-date" class="text-amber-800/80"></span>
+                <div class="rounded-2xl bg-white/75 border border-amber-900/25 p-5 space-y-3 shadow-inner min-w-0">
+                    <div class="flex items-center justify-between gap-2 border-b border-amber-900/15 pb-2 text-xs text-amber-900">
+                        <span class="truncate">From. <strong id="detail-letter-sender" class="text-sm text-[#3b2613]"></strong></span>
+                        <span id="detail-letter-date" class="text-amber-800/80 shrink-0"></span>
                     </div>
-                    <p id="detail-letter-body" class="font-serif-kr text-base leading-8 text-[#2f1d0e] whitespace-pre-line break-keep min-h-[120px]"></p>
+                    <p id="detail-letter-body" class="font-serif-kr text-base leading-8 text-[#2f1d0e] whitespace-pre-wrap break-words [overflow-wrap:anywhere] min-h-[120px]"></p>
                 </div>
             </div>
         </div>
